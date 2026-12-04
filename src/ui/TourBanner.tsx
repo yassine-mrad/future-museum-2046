@@ -61,7 +61,7 @@ export function TourBanner() {
           <div className="mt-2 flex flex-wrap gap-2">
             {quizOptions(quiz.discoveryId).map((y) => (
               <button key={y} type="button" disabled={mine !== undefined} aria-pressed={mine === y}
-                className={`btn ${mine === y ? (y === truth ? 'btn-primary' : 'btn-future') : 'btn-ghost'} tabular-nums`} onClick={() => rt.tours.answer(quiz.quizId, y)}>
+                className={`btn ${mine === y ? (y === truth ? 'btn-primary' : 'btn-future') + ' disabled:!opacity-100' : 'btn-ghost'} tabular-nums`} onClick={() => rt.tours.answer(quiz.quizId, y)}>
                 {y}
               </button>
             ))}

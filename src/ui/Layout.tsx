@@ -37,7 +37,7 @@ function ConsentBanner() {
   const settings = useStore(rt.settings);
   if (settings.p2p !== 'ask') return null;
   return (
-    <section aria-labelledby="consent-title" className="border-b border-line bg-vault">
+    <section aria-labelledby="consent-title" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-vault shadow-[0_-12px_40px_rgb(0_0_0/0.45)]">
       <div className="wrap flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between">
         <div className="measure">
           <h2 id="consent-title" className="flex items-center gap-2 text-step-2"><Radio aria-hidden="true" className="h-5 w-5 text-cyan" />{t.consent.title}</h2>
@@ -69,6 +69,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const path = usePath();
   const online = useOnline();
   const storageError = useStore(rt.storageError);
+  const askingConsent = useStore(rt.settings).p2p === 'ask';
   // The mobile menu belongs to the page it was opened on: navigating closes it without an effect.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === path;
@@ -133,6 +134,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </ul>
         </div>
       </footer>
+      {askingConsent && <div aria-hidden="true" className="h-56 md:h-36" />}
       <Notices />
     </>
   );
