@@ -38,7 +38,7 @@ export function Timeline({ withFilters = false, initialYear = 2026 }: { withFilt
     setSelected(y);
     const el = buttons.current.get(y);
     el?.focus();
-    el?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    el?.scrollIntoView?.({ block: 'nearest', inline: 'center', behavior: 'smooth' });
   };
 
   const onKey = (e: KeyboardEvent) => {
