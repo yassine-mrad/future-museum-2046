@@ -9,7 +9,8 @@ function serviceWorkerManifest(): Plugin {
     name: 'fm-sw-manifest',
     apply: 'build',
     generateBundle(_, bundle) {
-      const files = Object.keys(bundle).filter((f) => !f.endsWith('.map') && f !== 'sw.js');
+      // Font subsets for scripts the French UI never uses are left to runtime caching (unicode-range loads them on demand).
+      const files = Object.keys(bundle).filter((f) => !f.endsWith('.map') && f !== 'sw.js' && !/-(cyrillic|greek|vietnamese)(-ext)?-wght/.test(f));
       const version = Date.now().toString(36);
       this.emitFile({
         type: 'asset',

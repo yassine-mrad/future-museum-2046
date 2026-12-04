@@ -12,7 +12,9 @@ import { installTestHooks } from './app/test-hooks';
 applyLocaleToDocument();
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('[sw]', e)));
+  // Registered when the browser is idle so precaching never competes with the first render.
+  const register = () => navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('[sw]', e));
+  window.addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(register, { timeout: 8000 }) : setTimeout(register, 3000)));
 }
 
 const rootEl = document.getElementById('root')!;

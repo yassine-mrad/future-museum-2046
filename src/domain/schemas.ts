@@ -2,6 +2,9 @@ import { z } from 'zod';
 import { ROOM_IDS } from '../content/rooms';
 import { discoveryById } from '../content/discoveries';
 
+// The strict CSP forbids eval; tell zod not to probe new Function() for its JIT.
+z.config({ jitless: true });
+
 /** Protocol version for every peer message. Bump only for incompatible changes. */
 export const PROTOCOL_VERSION = 1 as const;
 

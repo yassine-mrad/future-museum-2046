@@ -58,7 +58,7 @@ export const waitForPeers = (p: Peer, n: number, timeout = 45_000) =>
 export const roomId = () => `e2e-${Math.random().toString(36).slice(2, 10)}`;
 
 export const test = base.extend<{ room: string }>({
-  // eslint-disable-next-line no-empty-pattern
+  // eslint-disable-next-line no-empty-pattern -- Playwright fixtures must destructure their first argument
   room: async ({}, use) => use(roomId()),
 });
 export { expect };
