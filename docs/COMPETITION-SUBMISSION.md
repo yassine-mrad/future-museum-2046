@@ -6,8 +6,8 @@
 ## Nuit de l'Info 2026: subject coverage
 | Requirement | Where |
 |---|---|
-| Museum of human achievements 2006–2046 | 6 rooms, 50 discoveries, timeline |
-| Real vs. imagined clearly distinguished | 32 documented (each sourced, links checked) / 18 "Scénario imaginé"; colour + line style + explicit notices; unit test enforces the rule on the content file |
+| Museum of human achievements 2006–2046 | 6 rooms, 67 discoveries, 6 curated collections, timeline |
+| Real vs. imagined clearly distinguished | 49 documented (each sourced, links checked) / 18 "Scénario imaginé"; colour + line style + explicit notices; unit test enforces the rule on the content file |
 | Accessible to everyone | Lighthouse accessibility 100 (mobile and desktop), keyboard navigation (skip link, arrow keys on the timeline), visible focus, reduced motion, semantic landmarks, responsive down to 375 px (tested) |
 | Educational and entertaining | discovery pages with impact and sources, guided tours with quizzes |
 | Open to contributions | exhibitions, capsules, reactions, votes |
@@ -32,8 +32,8 @@
 |---|---|---|
 | Type checking | `npm run typecheck` | 0 errors |
 | Lint | `npm run lint` | 0 problems |
-| Unit + component tests | `npm test` | 39 passed / 39 (8 files) |
-| Browser tests incl. real P2P | `npm run test:e2e` | 13 passed / 13 (Chromium; 6 multi-browser WebRTC tests, including a signaling outage and 3 peers) |
+| Unit + component tests | `npm test` | 46 passed / 46 (9 files) |
+| Browser tests incl. real P2P | `npm run test:e2e` | 15 passed / 15 (Chromium; 7 multi-browser WebRTC tests, including a signaling outage, 3 peers and a shared collection copy) |
 | Production build | `npm run build` | success; main JS 185.78 kB gzip |
 | Lighthouse | see ECO-DESIGN.md | desktop 100/100/100/100; mobile perf median 92, a11y/BP/SEO 100 |
 

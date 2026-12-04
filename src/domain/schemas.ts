@@ -39,6 +39,7 @@ export const ReactionSchema = z
     kind: z.literal('reaction'),
     v: z.literal(1),
     id: z.string().max(120),
+    /** Target id: a capsule or a community exhibition (both UUIDs). Name kept for protocol v1 compatibility. */
     capsuleId: uuid,
     type: z.enum(REACTION_TYPES),
     userKey: uuid,
@@ -108,6 +109,8 @@ export const ExhibitionSchema = z.object({
   title: text(1, 120),
   description: z.string().max(4000),
   theme: z.enum(ROOM_IDS),
+  /** Curated collection this community exhibition was copied from (additive field; older peers ignore it). */
+  basedOn: z.string().regex(/^collection-[a-z0-9-]+$/).optional(),
   createdBy: PersonSchema,
   createdAt: timestamp,
   items: z.array(ExhibitItemSchema),

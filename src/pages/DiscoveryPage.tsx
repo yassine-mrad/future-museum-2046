@@ -1,5 +1,6 @@
 import { Check, Vote as VoteIcon } from 'lucide-react';
 import { useRuntime } from '../app/context';
+import { collectionsWithDiscovery } from '../content/collections';
 import { discoveriesOfRoom, discoveryById } from '../content/discoveries';
 import { roomById } from '../content/rooms';
 import { VotingRepository } from '../domain/records';
@@ -56,6 +57,15 @@ export default function DiscoveryPage({ id }: { id: string }) {
           <a href={href(`/expositions?ajouter=${d.id}`)} className="btn btn-future">{t.discovery.addToExhibition}</a>
         </div>
       </div>
+
+      {collectionsWithDiscovery(d.id).length > 0 && (
+        <section className="mt-16" aria-labelledby="in-collections">
+          <h2 id="in-collections" className="text-step-2">{t.discovery.inCollections}</h2>
+          <ul className="mt-4 flex flex-wrap gap-3">
+            {collectionsWithDiscovery(d.id).map((c) => <li key={c.id}><a className="btn btn-ghost" href={href(`/collections/${c.slug}`)}>{c.title}</a></li>)}
+          </ul>
+        </section>
+      )}
 
       <section className="mt-20" aria-labelledby="related">
         <h2 id="related" className="text-step-2">{t.discovery.related}</h2>

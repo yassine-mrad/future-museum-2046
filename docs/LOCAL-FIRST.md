@@ -15,6 +15,8 @@ browsers of connected visitors, and those copies then belong to them too. There 
 | `settings` | `key` | P2P choice, room code, locally hidden items |
 | `syncMeta` | `key` | `lastSyncAt`, `pendingLocal` |
 
+Curated collections (`src/content/collections.ts`) are bundled and precached, so they work offline and are never written to IndexedDB. A community copy is a normal exhibition in the Y.Doc. Reactions on community exhibitions reuse the `reactions` table: the target id field is named `capsuleId` for protocol v1 compatibility.
+
 Mapping to the brief's entities: *exhibitions*, *discoveries* added to them and *contributions* (change log) are in the
 Y.Doc. Curated discoveries are static content bundled with the app.
 

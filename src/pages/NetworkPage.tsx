@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useRuntime } from '../app/context';
 import { ROOM_CODE } from '../app/runtime';
 import { t } from '../i18n';
+import { inviteUrl } from '../lib/router';
 import { useStore } from '../lib/store';
 import { relativeTime } from '../lib/text';
 import type { ChannelStats } from '../p2p/types';
@@ -20,7 +21,7 @@ export default function NetworkPage() {
   // Read from memory on each render (re-rendered by visitor/sync/connection changes): no polling.
   const stats: Record<string, ChannelStats> = rt.connection.current?.stats() ?? {};
 
-  const invite = `${location.origin}${location.pathname}?salon=${encodeURIComponent(settings.roomCode)}#/`;
+  const invite = inviteUrl(settings.roomCode);
   const join = async (e: FormEvent) => {
     e.preventDefault();
     setError(undefined);

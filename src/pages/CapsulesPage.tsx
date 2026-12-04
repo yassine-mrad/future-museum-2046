@@ -1,18 +1,16 @@
 import { useState, type FormEvent } from 'react';
-import { EyeOff, HandHeart, Lightbulb, Sparkles, Sprout } from 'lucide-react';
+import { EyeOff } from 'lucide-react';
 import { useRuntime } from '../app/context';
-import { CapsuleRepository } from '../domain/records';
-import { CAPSULE_THEMES, REACTION_TYPES, reactionId, type CapsuleTheme, type ReactionType } from '../domain/schemas';
+import { CAPSULE_THEMES, type CapsuleTheme } from '../domain/schemas';
 import { t } from '../i18n';
 import { useStore } from '../lib/store';
 import { relativeTime } from '../lib/text';
 import { Field, PageHeader } from '../ui/primitives';
-
-const REACTION_ICON: Record<ReactionType, typeof Sprout> = { espoir: Sprout, inspirant: Lightbulb, solidaire: HandHeart, merci: Sparkles };
+import { Reactions } from '../ui/Reactions';
 
 export default function CapsulesPage() {
   const rt = useRuntime();
-  const { capsules, reactions } = useStore(rt.records.snapshot);
+  const { capsules } = useStore(rt.records.snapshot);
   const settings = useStore(rt.settings);
   const user = useStore(rt.user);
   const [message, setMessage] = useState('');
@@ -84,26 +82,13 @@ export default function CapsulesPage() {
           ) : (
             <ul className="mt-8 columns-1 gap-8 md:columns-2" data-testid="capsule-list">
               {visible.map((c) => {
-                const counts = CapsuleRepository.reactionCounts(reactions, c.id);
                 return (
                   <li key={c.id} className="mb-8 break-inside-avoid border-t border-dashed border-cyan/60 pt-4">
                     <p className="text-sm text-mist">{t.capsules.themes[c.theme]}, {relativeTime(c.createdAt)}</p>
                     <blockquote className="mt-2 font-display text-step-2 leading-snug">« {c.message} »</blockquote>
                     <p className="mt-2 text-sm text-mist">{c.author.name}</p>
                     <div className="mt-3 flex flex-wrap items-center gap-2">
-                      {REACTION_TYPES.map((r) => {
-                        const Icon = REACTION_ICON[r];
-                        const mine = reactions.some((x) => x.id === reactionId(c.id, r, user.userKey));
-                        const n = counts[r] ?? 0;
-                        return (
-                          <button key={r} type="button" disabled={mine} aria-pressed={mine}
-                            aria-label={t.capsules.reactLabel(t.capsules.reactions[r], n)}
-                            onClick={() => void rt.capsules.react(c.id, r, user.userKey)}
-                            className={`inline-flex min-h-9 items-center gap-1.5 rounded-sm border px-2.5 text-sm ${mine ? 'border-amber text-amber' : 'border-line text-mist hover:border-ivory hover:text-ivory'}`}>
-                            <Icon aria-hidden="true" className="h-4 w-4" />{n > 0 && <span className="tabular-nums">{n}</span>}
-                          </button>
-                        );
-                      })}
+                      <Reactions targetId={c.id} />
                       <button type="button" className="ms-auto rounded p-2 text-mist hover:text-ivory" aria-label={t.common.hide}
                         onClick={() => void rt.updateSettings({ hidden: [...settings.hidden, c.id] })}>
                         <EyeOff aria-hidden="true" className="h-4 w-4" />

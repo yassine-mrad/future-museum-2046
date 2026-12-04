@@ -13,6 +13,8 @@
 - [x] Phase 9: README + 8 docs in docs/
 - [x] Phase 10: typecheck, lint, unit, e2e, build, Lighthouse, final report
 
+- [x] Six curated collections, collection pages, timeline filter, community copies with invite, reactions and votes
+
 ## Open (need a human or an external resource)
 - [x] Deployed to https://future-museum-2046.netlify.app and verified with a live two-browser P2P check
 - [ ] Manual cross-network test on two real devices (docs/DEMO-GUIDE.md)

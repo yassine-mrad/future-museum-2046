@@ -11,6 +11,8 @@ import { HomePage } from './pages/HomePage';
 const TimelinePage = lazy(() => import('./pages/TimelinePage'));
 const RoomPage = lazy(() => import('./pages/RoomPage'));
 const DiscoveryPage = lazy(() => import('./pages/DiscoveryPage'));
+const CollectionsPage = lazy(() => import('./pages/CollectionsPage'));
+const CollectionPage = lazy(() => import('./pages/CollectionPage'));
 const ExhibitionsPage = lazy(() => import('./pages/ExhibitionsPage'));
 const ExhibitionPage = lazy(() => import('./pages/ExhibitionPage'));
 const CapsulesPage = lazy(() => import('./pages/CapsulesPage'));
@@ -25,6 +27,8 @@ function route(path: string): { node: ReactNode; label: string } {
   if (path === '/frise') return { node: <TimelinePage />, label: t.nav.timeline };
   if ((p = match('/salles/:id', path))) return { node: <RoomPage id={p.id!} />, label: roomById(p.id!)?.title ?? t.nav.rooms };
   if ((p = match('/decouvertes/:id', path))) return { node: <DiscoveryPage id={p.id!} />, label: discoveryById(p.id!)?.title ?? '' };
+  if (path === '/collections') return { node: <CollectionsPage />, label: t.nav.collections };
+  if ((p = match('/collections/:slug', path))) return { node: <CollectionPage slug={p.slug!} />, label: t.nav.collections };
   if (path === '/expositions') return { node: <ExhibitionsPage />, label: t.nav.exhibitions };
   if ((p = match('/expositions/:id', path))) return { node: <ExhibitionPage id={p.id!} />, label: t.nav.exhibitions };
   if (path === '/capsules') return { node: <CapsulesPage />, label: t.nav.capsules };

@@ -1,15 +1,18 @@
 import { useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { ExternalLink, Trash2 } from 'lucide-react';
 import { useRuntime } from '../app/context';
+import { collectionById } from '../content/collections';
 import { DISCOVERIES, discoveryById } from '../content/discoveries';
 import { ROOMS, roomById, type RoomId } from '../content/rooms';
 import type { ExhibitItem } from '../domain/schemas';
 import { t } from '../i18n';
 import { compressImage } from '../lib/image';
-import { href } from '../lib/router';
+import { href, inviteUrl } from '../lib/router';
 import { useStore } from '../lib/store';
 import { relativeTime, safeHttpsUrl, textDiff } from '../lib/text';
 import { EraTag, Field, LiveMark } from '../ui/primitives';
+import { Reactions } from '../ui/Reactions';
+import { VoteButton } from '../ui/VoteButton';
 import { useExhibitions } from './ExhibitionsPage';
 
 /**
@@ -64,6 +67,7 @@ function ItemView({ item, onRemove }: { item: ExhibitItem; onRemove: () => void 
       </h3>
       {item.kind === 'curated' && <p className="mt-1 text-mist">{d?.summary}</p>}
       {item.kind === 'curated' && item.note && <p className="mt-2 italic">« {item.note} »</p>}
+      {item.kind === 'curated' && d && <div className="mt-3"><VoteButton discoveryId={d.id} title={d.title} /></div>}
       {item.kind === 'custom' && item.text && <p className="mt-1 whitespace-pre-line text-mist">{item.text}</p>}
       {item.kind === 'custom' && item.image && (
         <img src={item.image} alt={item.imageAlt ?? ''} loading="lazy" decoding="async" className="mt-3 max-h-72 rounded border border-line" />
@@ -163,6 +167,8 @@ export default function ExhibitionPage({ id }: { id: string }) {
   const remote = useStore(rt.exhibitions.remoteActivity);
   const visitors = Object.values(useStore(rt.presence.visitors));
   const [error, setError] = useState<string>();
+  const [copied, setCopied] = useState(false);
+  const roomCode = useStore(rt.settings).roomCode;
   const ex = list.find((e) => e.id === id);
 
   if (!ex) {
@@ -176,6 +182,7 @@ export default function ExhibitionPage({ id }: { id: string }) {
   const room = roomById(ex.theme)!;
   const here = visitors.filter((v) => v.where.path === `/expositions/${id}`);
   const me = rt.person();
+  const source = ex.basedOn ? collectionById(ex.basedOn) : undefined;
   const guard = (fn: () => void) => { try { setError(undefined); fn(); } catch (e) { setError((e as Error).message); } };
 
   return (
@@ -183,6 +190,7 @@ export default function ExhibitionPage({ id }: { id: string }) {
       <nav aria-label={t.common.breadcrumb} className="text-sm text-mist"><a href={href('/expositions')} className="hover:text-ivory">{t.nav.exhibitions}</a></nav>
       <div className="mt-4 flex flex-wrap items-center gap-3 text-sm" aria-live="polite">
         <span className="text-mist">{t.common.room} {room.number}, {room.title}</span>
+        {source && <a className="text-mist underline hover:text-ivory" href={href(`/collections/${source.slug}`)}>{t.exhibitions.basedOn} : {source.title}</a>}
         {here.map((v) => <span key={v.peerId} className="rounded-sm border border-dashed border-cyan px-2 py-0.5 text-cyan">{t.exhibitions.liveEdit(v.name)}</span>)}
         <LiveMark at={remote[id]}><span className="text-cyan" data-testid="remote-change">{t.exhibitions.remoteChange}</span></LiveMark>
       </div>
@@ -219,7 +227,16 @@ export default function ExhibitionPage({ id }: { id: string }) {
         </div>
 
         <aside className="space-y-10">
-          <p className="text-sm text-mist">{t.exhibitions.shareHint}</p>
+          <div className="space-y-3">
+            <p className="text-sm text-mist">{t.exhibitions.shareHint}</p>
+            <button type="button" className="btn btn-ghost" onClick={() => void navigator.clipboard?.writeText(inviteUrl(roomCode, `/expositions/${id}`)).then(() => setCopied(true))}>
+              {copied ? t.exhibitions.inviteCopied : t.exhibitions.invite}
+            </button>
+          </div>
+          <section aria-labelledby="reactions-title">
+            <h2 id="reactions-title" className="label">{t.exhibitions.reactions}</h2>
+            <div className="mt-3 flex flex-wrap gap-2" data-testid="exhibition-reactions"><Reactions targetId={id} /></div>
+          </section>
           <section aria-labelledby="contrib-title">
             <h2 id="contrib-title" className="label">{t.exhibitions.contributors}</h2>
             <ul className="mt-3 space-y-1">

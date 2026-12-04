@@ -2,7 +2,7 @@ import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { DISCOVERIES, type Discovery, type Era } from '../content/discoveries';
 import { ROOMS, roomById, type RoomId } from '../content/rooms';
 import { t } from '../i18n';
-import { href } from '../lib/router';
+import { hashQuery, href } from '../lib/router';
 import { EraTag } from './primitives';
 
 const FIRST = 2006;
@@ -15,12 +15,18 @@ const DECADES = [2006, 2010, 2020, 2030, 2040];
  * "Le seuil" — the museum's signature timeline. 2026 is a luminous threshold:
  * amber solid marks on the documented side, cyan dashed marks on the imagined side.
  */
-export function Timeline({ withFilters = false, initialYear = 2026 }: { withFilters?: boolean; initialYear?: number }) {
+export interface TimelineGroup { slug: string; title: string; discoveries: string[] }
+
+export function Timeline({ withFilters = false, initialYear = 2026, collections = [] }: { withFilters?: boolean; initialYear?: number; collections?: TimelineGroup[] }) {
   const [room, setRoom] = useState<RoomId | 'all'>('all');
+  const [collection, setCollection] = useState(() => collections.find((c) => c.slug === hashQuery().get('collection'))?.slug ?? 'all');
   const [era, setEra] = useState<Era | 'all'>('all');
   const filtered = useMemo(
-    () => DISCOVERIES.filter((d) => (room === 'all' || d.room === room) && (era === 'all' || d.era === era)),
-    [room, era],
+    () => {
+      const inCollection = collections.find((c) => c.slug === collection)?.discoveries;
+      return DISCOVERIES.filter((d) => (room === 'all' || d.room === room) && (era === 'all' || d.era === era) && (!inCollection || inCollection.includes(d.id)));
+    },
+    [room, era, collection, collections],
   );
   const byYear = useMemo(() => {
     const map = new Map<number, Discovery[]>();
@@ -63,6 +69,15 @@ export function Timeline({ withFilters = false, initialYear = 2026 }: { withFilt
               {ROOMS.map((r) => <option key={r.id} value={r.id}>{r.number}. {r.title}</option>)}
             </select>
           </div>
+          {collections.length > 0 && (
+            <div className="w-64">
+              <label htmlFor="tl-collection" className="label mb-1.5">{t.timeline.filterCollection}</label>
+              <select id="tl-collection" value={collection} onChange={(e) => setCollection(e.target.value)}>
+                <option value="all">{t.timeline.allCollections}</option>
+                {collections.map((c) => <option key={c.slug} value={c.slug}>{c.title}</option>)}
+              </select>
+            </div>
+          )}
           <fieldset>
             <legend className="label mb-1.5">{t.timeline.filterEra}</legend>
             <div className="flex gap-2">

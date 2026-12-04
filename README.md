@@ -19,11 +19,13 @@ are always clearly separated from **imagined scenarios** (2027–2046, labelled 
 
 ## 2. Features
 **Museum (works alone, offline after the first visit)**
-- 6 thematic rooms and 50 discoveries: 32 documented with sources, 18 imagined scenarios.
+- 6 thematic rooms and 67 discoveries: 49 documented with sources, 18 imagined scenarios.
+- **6 curated collections** (*La révolution de l’IA*, *L’humanité au-delà de la Terre*, *Sauver notre planète*, *L’avenir de la médecine*, *Vivre ensemble*, *La civilisation numérique*). Each has 10–12 discoveries read as a chronological route with the 2026 threshold, sources, impact, links to the other collections that share a discovery, related collections and discussion questions. They can be filtered by theme and used as a filter on the timeline.
 - Interactive timeline 2006–2046: filter by room and by documented/imagined, jump by decade, navigate with the keyboard.
 - Discovery pages showing impact on humanity and the source.
 
 **Collaboration (peer-to-peer)**
+- **Community copy of a collection.** Curated collections are immutable. One click creates a separate, editable copy in the shared document, which keeps a link to its source collection. Visitors invite peers with the room link, co-edit the title and description, add their own pieces, react to the exhibition and vote for its discoveries.
 - **Shared exhibitions.** Visitors create an exhibition and edit its title and description at the same time; concurrent edits merge character by character. They add museum discoveries or their own pieces (an image recompressed on the device, an https source). Contributors and a change history are shown.
 - **Messages to 2046.** Capsules with themes and reactions.
 - **Community vote.** One vote per discovery per local identity; ranking and statistics per room.

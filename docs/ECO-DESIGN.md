@@ -42,6 +42,9 @@ Issues found by measuring and fixed: a 3 s TBT caused by precaching during first
 a CSP violation from zod's JIT probe (fixed with `jitless`), an invalid `robots.txt` (added), and a 0.109 CLS caused by the consent banner reflowing
 when web fonts swapped (banner moved to a fixed panel; max CLS now 0.08).
 
+### After adding the curated collections (same day)
+Main JS 615.23 kB (193.67 kB gzip), +22 kB from 17 new discoveries and the collection list on the home page. The collection pages are lazy chunks (1.81 kB and 5.49 kB). Lighthouse was not re-run after this change.
+
 ## Not measured
 Field data (real-user INP/LCP), Safari and Firefox, energy consumption, network bytes of a long collaborative session.
 

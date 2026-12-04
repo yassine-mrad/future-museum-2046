@@ -1,4 +1,5 @@
 import { useRuntime } from '../app/context';
+import { COLLECTIONS } from '../content/collections';
 import { discoveryById } from '../content/discoveries';
 import { ROOMS } from '../content/rooms';
 import { t } from '../i18n';
@@ -71,6 +72,23 @@ function FloorPlan() {
           </li>
         ))}
       </ol>
+    </section>
+  );
+}
+
+function Collections() {
+  return (
+    <section className="wrap py-16" aria-labelledby="collections-title">
+      <h2 id="collections-title" className="text-step-3">{t.home.collectionsTitle}</h2>
+      <p className="mt-2 text-mist">{t.home.collectionsBody}</p>
+      <ul className="mt-8 grid gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
+        {COLLECTIONS.map((c) => (
+          <li key={c.id} className="border-t border-line pt-4">
+            <a href={href(`/collections/${c.slug}`)} className="font-display text-step-2 leading-tight hover:text-amber">{c.title}</a>
+            <p className="mt-1 text-mist">{c.tagline}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -157,6 +175,7 @@ export function HomePage() {
         <Timeline />
       </section>
       <FloorPlan />
+      <Collections />
       <Featured />
       <LiveNow />
       <section className="wrap py-16" aria-labelledby="invite-title">

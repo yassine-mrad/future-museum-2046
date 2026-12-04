@@ -10,6 +10,7 @@ import { TourBanner } from './TourBanner';
 const NAV = [
   ['/', t.nav.home],
   ['/frise', t.nav.timeline],
+  ['/collections', t.nav.collections],
   ['/expositions', t.nav.exhibitions],
   ['/capsules', t.nav.capsules],
   ['/votes', t.nav.votes],

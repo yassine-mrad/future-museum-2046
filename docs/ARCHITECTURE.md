@@ -20,6 +20,7 @@
 | PresenceService | `src/services/presence.ts` | ephemeral who/where; join/leave notices; route per peer |
 | TourService | `src/services/tour.ts` | guide-authoritative tour state; steps accepted only from the announcing peer; quizzes |
 | Runtime | `src/app/runtime.ts` | wires everything; UI accesses it through `useRuntime()` |
+| Curated collections | `src/content/collections.ts` | 6 static, immutable thematic collections (zod-validated in tests) that reference discoveries by id. Community copies are ordinary Y.Doc exhibitions with an additive `basedOn` field, created with all their pieces in one transaction |
 
 ## Data flow for one edit
 ```

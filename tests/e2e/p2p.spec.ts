@@ -239,3 +239,35 @@ test.describe('Resilience', () => {
     for (const p of peers) await p.context.close();
   });
 });
+
+test.describe('Collections over P2P', () => {
+  test('a community copy of a collection is shared, co-edited and reacted to by two browsers', async ({ browser, room }) => {
+    const A = await openPeer(await browser.newContext(), room, 'A');
+    const B = await openPeer(await browser.newContext(), room, 'B');
+    await setPseudonym(A.page, 'Ada');
+    await setPseudonym(B.page, 'Bao');
+    await waitForPeers(A, 1);
+
+    await A.page.goto(A.page.url().replace(/#.*/, '#/collections/revolution-ia'));
+    await A.page.getByRole('button', { name: 'Créer une copie collaborative' }).click();
+    const id = A.page.url().split('/expositions/')[1]!;
+
+    // B opens the same exhibition through the invite path and sees all 11 pieces
+    await B.page.goto(B.page.url().replace(/#.*/, `#/expositions/${id}`));
+    await expect(B.page.getByTestId('exhibit-item')).toHaveCount(11);
+    await expect(B.page.getByRole('link', { name: /Copie collaborative de la collection : La révolution de l’IA/ })).toBeVisible();
+
+    await B.page.getByLabel('Titre', { exact: true }).fill('IA : notre lecture');
+    await B.page.getByLabel('Titre', { exact: true }).blur();
+    await B.page.getByTestId('exhibition-reactions').getByRole('button', { name: /^Inspirant/ }).click();
+    await B.page.getByRole('button', { name: 'Voter : L’architecture Transformer' }).click();
+
+    await expect(A.page.getByLabel('Titre', { exact: true })).toHaveValue('IA : notre lecture');
+    await expect(A.page.getByTestId('exhibition-reactions').getByRole('button', { name: 'Inspirant (1)' })).toBeVisible();
+    await expect(A.page.getByTestId('exhibition-log')).toContainText('Bao');
+    await expect(A.page.getByRole('button', { name: 'Voter : L’architecture Transformer' }).locator('xpath=..')).toContainText('1 vote');
+    await A.page.screenshot({ path: 'test-results/evidence-collection-copy-A.png', fullPage: true });
+    await A.context.close();
+    await B.context.close();
+  });
+});

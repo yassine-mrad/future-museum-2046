@@ -23,6 +23,10 @@
 ## Hosting
 - Netlify injects its toolbar script (`/.netlify/scripts/hud`) into the served page; it tries to run inline code, which the app's CSP blocks (a console error, no effect on the museum). It can be turned off in the Netlify site settings.
 
+## Collections
+- A community copy is a snapshot: later changes to a curated collection (in a new app version) are not merged into existing copies.
+- Votes apply to curated discoveries only; visitor-made pieces can receive reactions through their exhibition, not votes.
+
 ## Product
 - UI dictionary and curated content are in French only; English/Arabic need a dictionary file (structure ready, RTL-safe layout) and translated content.
 - No 3D experience (deliberately, for performance); the museum is 2D.

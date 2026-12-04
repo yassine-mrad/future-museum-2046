@@ -94,6 +94,19 @@ describe('CollaborationSyncService (loopback)', () => {
     }
   });
 
+  it('syncs a community copy of a collection and reactions on it', async () => {
+    const net = new LoopbackNetwork();
+    const a = await node(net, 'A');
+    const b = await node(net, 'B');
+    const id = a.exhibitions.create({ title: 'Copie', description: '', theme: 'ia', basedOn: 'collection-revolution-ia', discoveryIds: ['alexnet', 'transformer'] }, alice);
+    await settle();
+    expect(b.exhibitions.get(id)?.basedOn).toBe('collection-revolution-ia');
+    expect(b.exhibitions.get(id)?.items).toHaveLength(2);
+    await b.capsules.react(id, 'inspirant', bob.key);
+    await settle();
+    expect(a.records.snapshot.get().reactions.map((r) => r.capsuleId)).toEqual([id]);
+  });
+
   it('exchanges records created before peers met (late joiner)', async () => {
     const net = new LoopbackNetwork();
     const a = await node(net, 'A');

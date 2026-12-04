@@ -78,11 +78,19 @@ export class ExhibitionRepository {
     return this.list().find((e) => e.id === id);
   }
 
-  create(input: { title: string; description: string; theme: RoomId }, by: Person): string {
+  /**
+   * Creates an exhibition. `basedOn` + `discoveryIds` make a community copy of a curated collection:
+   * the copy and all its pieces are written in one transaction, so peers receive a single update.
+   */
+  create(input: { title: string; description: string; theme: RoomId; basedOn?: string; discoveryIds?: string[] }, by: Person): string {
     const id = crypto.randomUUID();
     const now = Date.now();
     const title = cleanText(input.title, 120);
     if (!title) throw new Error('Le titre est obligatoire.');
+    // Validated before the transaction so an invalid id can't leave a half-written exhibition.
+    // addedAt offsets keep the collection's order once items are sorted by date added.
+    const seeded = (input.discoveryIds ?? []).map((discoveryId, i) =>
+      ExhibitItemSchema.parse({ kind: 'curated', id: crypto.randomUUID(), discoveryId, addedBy: by, addedAt: now + i }));
     this.doc.transact(() => {
       this.doc.getMap('meta').set('schema', DOC_SCHEMA_VERSION);
       const m = new Y.Map<unknown>();
@@ -91,13 +99,16 @@ export class ExhibitionRepository {
       m.set('theme', input.theme);
       m.set('createdBy', by);
       m.set('createdAt', now);
+      if (input.basedOn) m.set('basedOn', input.basedOn);
       const t = new Y.Text();
       m.set('title', t);
       t.insert(0, title);
       const d = new Y.Text();
       m.set('description', d);
       d.insert(0, cleanText(input.description, 4000));
-      m.set('items', new Y.Map());
+      const items = new Y.Map<unknown>();
+      m.set('items', items);
+      for (const item of seeded) items.set(item.id, item);
       m.set('contributors', new Y.Map());
       m.set('log', new Y.Array());
       this.touch(m, by, 'create', title);
@@ -186,6 +197,7 @@ export class ExhibitionRepository {
       title: String(m.get('title') ?? ''),
       description: String(m.get('description') ?? ''),
       theme: m.get('theme'),
+      basedOn: m.get('basedOn'),
       createdBy: m.get('createdBy'),
       createdAt: m.get('createdAt'),
       // invalid items/log entries are dropped individually so one bad entry doesn't hide the exhibition

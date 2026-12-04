@@ -33,3 +33,7 @@ export const href = (path: string) => `#${path}`;
 
 /** Query parameters inside the hash, e.g. #/expositions?salle=ia */
 export const hashQuery = () => new URLSearchParams(location.hash.split('?')[1] ?? '');
+
+/** Link that opens `path` in the same P2P room (`?salon=` is read at startup by the runtime). */
+export const inviteUrl = (roomCode: string, path = '/') =>
+  `${location.origin}${location.pathname}?salon=${encodeURIComponent(roomCode)}#${path}`;

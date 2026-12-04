@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { Plus } from 'lucide-react';
 import { useRuntime } from '../app/context';
+import { collectionById } from '../content/collections';
 import { discoveryById } from '../content/discoveries';
 import { ROOMS, ROOM_IDS, roomById, type RoomId } from '../content/rooms';
 import { t } from '../i18n';
@@ -70,6 +71,7 @@ export default function ExhibitionsPage() {
                     <div className="min-w-0 flex-1">
                       <p className="text-sm text-mist">{t.common.room} {room.number}, {room.title}</p>
                       <a href={href(`/expositions/${ex.id}`)} className="mt-1 block font-display text-step-2 leading-tight hover:text-amber">{ex.title}</a>
+                      {ex.basedOn && collectionById(ex.basedOn) && <p className="text-sm text-cyan">{t.exhibitions.copyOf(collectionById(ex.basedOn)!.title)}</p>}
                       <p className="mt-1 line-clamp-2 text-mist">{ex.description}</p>
                       <p className="mt-2 text-sm text-mist">
                         {t.exhibitions.items(ex.items.length)}, {ex.contributors.length} {t.exhibitions.contributors.toLowerCase()}, {relativeTime(ex.log.at(-1)?.at ?? ex.createdAt)}
