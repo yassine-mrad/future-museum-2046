@@ -20,6 +20,28 @@ function serviceWorkerManifest(): Plugin {
   };
 }
 
+/** Strict CSP for production builds only (dev needs Vite's inline HMR preamble). */
+function contentSecurityPolicy(): Plugin {
+  const csp = [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self'",
+    // signaling relays only (WebSocket). WebRTC DataChannels are not governed by connect-src.
+    "connect-src 'self' wss: ws:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'none'",
+  ].join('; ');
+  return {
+    name: 'fm-csp',
+    apply: 'build',
+    transformIndexHtml: (html) =>
+      html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />`),
+  };
+}
+
 function swSource(version: string, precache: string[]) {
   return `// Generated at build time. Cache-first app shell; no network API exists to call.
 const CACHE = 'fm2046-${version}';
@@ -50,7 +72,7 @@ self.addEventListener('fetch', (e) => {
 
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwindcss(), serviceWorkerManifest()],
+  plugins: [react(), tailwindcss(), contentSecurityPolicy(), serviceWorkerManifest()],
   build: { target: 'es2022', sourcemap: false },
   test: {
     environment: 'jsdom',

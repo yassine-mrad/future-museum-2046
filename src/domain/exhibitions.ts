@@ -193,7 +193,7 @@ export class ExhibitionRepository {
         ? [...items.values()].flatMap((v) => { const p = ExhibitItemSchema.safeParse(v); return p.success ? [p.data] : []; })
             .sort((a: ExhibitItem, b: ExhibitItem) => a.addedAt - b.addedAt)
         : [],
-      contributors: contributors instanceof Y.Map ? [...contributors.values()] : [],
+      contributors: contributors instanceof Y.Map ? [...contributors.values()].sort((a, b) => ((a as { firstAt: number }).firstAt ?? 0) - ((b as { firstAt: number }).firstAt ?? 0)) : [],
       log: log instanceof Y.Array ? log.toArray().slice(-300) : [],
     };
     if (raw.id !== id) return undefined;

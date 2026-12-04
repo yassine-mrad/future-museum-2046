@@ -7,3 +7,4 @@ playwright-report
 .idea
 .env*
 !.env.example
+dist-e2e

@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Colour carries meaning:
+ *   amber = documented past (solid lines), cyan = imagined future (dashed lines).
+ */
+@theme {
+  --color-night: #0b1230;
+  --color-vault: #121b3f;
+  --color-hall: #18234d;
+  --color-line: #2a3766;
+  --color-ivory: #f2ebdd;
+  --color-mist: #a9b2cf;
+  --color-amber: #e9b44c;
+  --color-amber-deep: #7a5617;
+  --color-cyan: #6ed6e6;
+  --color-cyan-deep: #145a66;
+  --color-alert: #ff9a8a;
+
+  --font-display: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+  --font-serif: 'Literata Variable', Georgia, serif;
+
+  --text-step--1: 0.875rem;
+  --text-step-0: 1.0625rem;
+  --text-step-1: 1.3125rem;
+  --text-step-2: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem);
+  --text-step-3: clamp(2.2rem, 1.4rem + 3vw, 3.6rem);
+  --text-step-4: clamp(3.2rem, 1.6rem + 7vw, 8rem);
+  --text-giant: clamp(7rem, 2rem + 24vw, 22rem);
+}
+
+@layer base {
+  html {
+    background: var(--color-night);
+    color: var(--color-ivory);
+    font-family: var(--font-serif);
+    font-size: 100%;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    color-scheme: dark;
+  }
+  body {
+    min-height: 100dvh;
+    /* Architectural light: a single soft source from the top, no gradients on components. */
+    background:
+      radial-gradient(80rem 40rem at 70% -10%, rgb(110 214 230 / 0.07), transparent 60%),
+      radial-gradient(60rem 30rem at 10% -10%, rgb(233 180 76 / 0.06), transparent 60%),
+      var(--color-night);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 650;
+    line-height: 1.02;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  :focus-visible {
+    outline: 3px solid var(--color-cyan);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection { background: var(--color-amber); color: var(--color-night); }
+  input, textarea, select {
+    background: var(--color-night);
+    border: 1px solid var(--color-line);
+    color: var(--color-ivory);
+    border-radius: 4px;
+    padding: 0.6rem 0.75rem;
+    width: 100%;
+    font: inherit;
+  }
+  input:focus-visible, textarea:focus-visible, select:focus-visible { border-color: var(--color-cyan); outline-offset: 1px; }
+  label { display: block; }
+  input[type='checkbox'], input[type='radio'] { width: auto; accent-color: var(--color-amber); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+  .measure { max-width: 68ch; }
+  .label { font-family: var(--font-display); font-size: var(--text-step--1); font-weight: 600; letter-spacing: 0.04em; color: var(--color-mist); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-weight: 650;
+    font-size: 1.125rem; letter-spacing: 0.03em; padding: 0.6rem 1.1rem; border-radius: 3px; border: 1px solid transparent;
+    transition: background-color 150ms, color 150ms, border-color 150ms; cursor: pointer; text-decoration: none; min-height: 44px;
+  }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: var(--color-amber); color: var(--color-night); }
+  .btn-primary:hover:not(:disabled) { background: var(--color-ivory); }
+  .btn-ghost { border-color: var(--color-line); color: var(--color-ivory); background: transparent; }
+  .btn-ghost:hover:not(:disabled) { border-color: var(--color-ivory); }
+  .btn-future { border: 1px dashed var(--color-cyan); color: var(--color-cyan); background: transparent; }
+  .btn-future:hover:not(:disabled) { background: var(--color-cyan); color: var(--color-night); }
+  .tag-reel { border: 1px solid var(--color-amber); color: var(--color-amber); }
+  .tag-futur { border: 1px dashed var(--color-cyan); color: var(--color-cyan); }
+  .panel { background: var(--color-vault); border: 1px solid var(--color-line); border-radius: 6px; }
+  .rule { border-top: 1px solid var(--color-line); }
+}

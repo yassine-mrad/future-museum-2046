@@ -30,3 +30,6 @@ export function match(pattern: string, path: string): Record<string, string> | n
 }
 
 export const href = (path: string) => `#${path}`;
+
+/** Query parameters inside the hash, e.g. #/expositions?salle=ia */
+export const hashQuery = () => new URLSearchParams(location.hash.split('?')[1] ?? '');
