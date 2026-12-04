@@ -5,6 +5,8 @@ build it with each other **from browser to browser**, without a server to store 
 
 Built for **Nuit de l'Info 2026** and the **AXOPEN challenge "Débranchez le serveur"**.
 
+**Live:** https://future-museum-2046.netlify.app (static hosting on Netlify; open it in two browsers or a normal + private window to see P2P).
+
 ![Accueil](docs/screenshots/screen-home.png)
 
 ---

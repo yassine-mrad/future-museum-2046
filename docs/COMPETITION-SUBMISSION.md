@@ -50,6 +50,6 @@
 - [x] Malformed-message rejection tested
 - [x] Responsive (375 px) and accessibility reviewed (Lighthouse + keyboard flows in tests)
 - [x] README, architecture, P2P, local-first, security, eco-design, demo, limitations
-- [ ] Deployed URL (static hosting: choose a host and upload `dist/`)
+- [x] Deployed: https://future-museum-2046.netlify.app (Netlify, static files only). Verified on 2026-12-04 with two isolated browsers: connected through public Nostr signaling in 2.4 s, exhibition synced, route `host`, the exhibition title absent from all HTTP/WebSocket traffic, service worker active
 - [ ] Cross-network manual test on two real devices (procedure in DEMO-GUIDE.md)
 - [ ] Demo video, if the organisers require one

@@ -20,6 +20,9 @@
 - Images are limited to small re-encoded thumbnails (≤ 110 kB) so that they can travel over DataChannels.
 - The exhibition change log grows forever (append-only); the document is compacted locally but history is not pruned.
 
+## Hosting
+- Netlify injects its toolbar script (`/.netlify/scripts/hud`) into the served page; it tries to run inline code, which the app's CSP blocks (a console error, no effect on the museum). It can be turned off in the Netlify site settings.
+
 ## Product
 - UI dictionary and curated content are in French only; English/Arabic need a dictionary file (structure ready, RTL-safe layout) and translated content.
 - No 3D experience (deliberately, for performance); the museum is 2D.

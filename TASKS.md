@@ -14,6 +14,6 @@
 - [x] Phase 10: typecheck, lint, unit, e2e, build, Lighthouse, final report
 
 ## Open (need a human or an external resource)
-- [ ] Deploy `dist/` to a static host and share the URL
+- [x] Deployed to https://future-museum-2046.netlify.app and verified with a live two-browser P2P check
 - [ ] Manual cross-network test on two real devices (docs/DEMO-GUIDE.md)
 - [ ] Optional: TURN server, English/Arabic translations, Firefox/Safari runs
