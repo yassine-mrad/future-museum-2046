@@ -21,7 +21,7 @@
 - The exhibition change log grows forever (append-only); the document is compacted locally but history is not pruned.
 
 ## Hosting
-- Netlify injects its toolbar script (`/.netlify/scripts/hud`) into the served page; it tries to run inline code, which the app's CSP blocks (a console error, no effect on the museum). It can be turned off in the Netlify site settings.
+- The site is served by GitHub Pages, which adds no script to the page. The earlier Netlify deployment injects its toolbar script (`/.netlify/scripts/hud`) into the served page; it tries to run inline code, which the app's CSP blocks (a console error, no effect on the museum). It can be turned off in the Netlify site settings.
 
 ## Images
 - Museum images are original, abstract illustrations, not photographs of the real events.

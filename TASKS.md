@@ -19,5 +19,6 @@
 
 ## Open (need a human or an external resource)
 - [x] Deployed to https://future-museum-2046.netlify.app and verified with a live two-browser P2P check
+- [x] Moved deployment to GitHub Pages (Actions workflow): https://yassine-mrad.github.io/future-museum-2046/
 - [ ] Manual cross-network test on two real devices (docs/DEMO-GUIDE.md)
 - [ ] Optional: TURN server, English/Arabic translations, Firefox/Safari runs

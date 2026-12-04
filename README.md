@@ -2,7 +2,7 @@
 
 **A collaborative museum of human achievements from 2006 to 2046, built by its visitors directly from browser to browser.**
 
-Live: **https://future-museum-2046.netlify.app**. Nuit de l'Info 2026, national theme and AXOPEN challenge "Débranchez le serveur !".
+Live: **https://yassine-mrad.github.io/future-museum-2046/**. Nuit de l'Info 2026, national theme and AXOPEN challenge "Débranchez le serveur !".
 
 ![Home page](docs/screenshots/screen-home.png)
 
@@ -77,7 +77,7 @@ More detail: [architecture](docs/ARCHITECTURE.md), [P2P design](docs/P2P-DESIGN.
 
 | Traffic | Path | Content |
 |---|---|---|
-| Static files | Netlify (once, then service-worker cache) | HTML, JS, CSS, fonts |
+| Static files | GitHub Pages (once, then service-worker cache) | HTML, JS, CSS, fonts |
 | **Signaling** | public Nostr relays (WebSocket) | encrypted SDP/ICE, only while connecting |
 | **STUN** | Google / Cloudflare STUN | address discovery, no application data |
 | **Direct WebRTC** | browser ↔ browser | **all collaborative data** (exhibitions, capsules, votes, reactions, tours, presence) |
@@ -90,7 +90,7 @@ There is **no application backend**, API or database.
 
 | Service | Why it exists | Handles collaborative data? |
 |---|---|---|
-| Static hosting (Netlify) | serves the built files | no: it only serves files |
+| Static hosting (GitHub Pages) | serves the built files | no: it only serves files |
 | Public Nostr relays (third-party, free) | let two browsers find each other and exchange connection setup | no: only encrypted handshake messages pass through them, and only while connecting |
 | STUN servers (Google, Cloudflare) | NAT address discovery | no |
 | `scripts/signal-server.mjs` (optional, 13 lines, Trystero `ws-relay`) | signaling without Internet: LAN demos, automated tests | no: same role as the Nostr relays |
@@ -133,11 +133,7 @@ npm run images                                  # regenerate the illustrations i
 
 ## 8. Deployment
 `npm run build` produces a static `dist/` folder: relative paths, hash routing, no server rewrites needed. Upload it to any static host over HTTPS.
-The live version is deployed on Netlify with:
-```bash
-npx netlify-cli deploy --prod --dir dist
-```
-No environment variable is needed in production.
+The live version is published on **GitHub Pages** by `.github/workflows/pages.yml`: every push to `master` installs dependencies, runs the typecheck, lint and unit tests, builds `dist/` and deploys it. One-time setup: *Settings → Pages → Source: GitHub Actions*. No environment variable is needed in production.
 
 ## 9. Limitations and trade-offs
 - **Browser compatibility.** Automated tests run on Chromium only. Firefox and Safari support the APIs used (WebRTC, IndexedDB, service workers) but were not tested.

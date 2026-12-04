@@ -50,6 +50,6 @@
 - [x] Malformed-message rejection tested
 - [x] Responsive (375 px) and accessibility reviewed (Lighthouse + keyboard flows in tests)
 - [x] README, architecture, P2P, local-first, security, eco-design, demo, limitations
-- [x] Deployed: https://future-museum-2046.netlify.app (Netlify, static files only). Verified on 2026-12-04 with two isolated browsers: connected through public Nostr signaling in 2.4 s, exhibition synced, route `host`, the exhibition title absent from all HTTP/WebSocket traffic, service worker active
+- [x] Deployed: https://yassine-mrad.github.io/future-museum-2046/ (GitHub Pages, static files only, published by a GitHub Actions workflow on every push). The P2P verification below was first done on the earlier Netlify deployment. Verified on 2026-12-04 with two isolated browsers: connected through public Nostr signaling in 2.4 s, exhibition synced, route `host`, the exhibition title absent from all HTTP/WebSocket traffic, service worker active
 - [ ] Cross-network manual test on two real devices (procedure in DEMO-GUIDE.md)
 - [ ] Demo video, if the organisers require one
