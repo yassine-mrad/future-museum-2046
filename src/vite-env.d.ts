@@ -8,3 +8,5 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+declare module '@fontsource-variable/big-shoulders-display/wght';
+declare module '@fontsource-variable/literata/wght';

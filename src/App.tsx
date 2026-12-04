@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect, type ReactNode } from 'react';
-import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
 import { useRuntime } from './app/context';
 import { discoveryById } from './content/discoveries';
 import { roomById } from './content/rooms';
@@ -68,12 +67,8 @@ export function App() {
   }, [rt, path, label, user, tour.following, tour.guiding]);
 
   return (
-    <LazyMotion features={domAnimation} strict>
-      <MotionConfig reducedMotion="user">
-        <Layout>
+    <Layout>
           <Suspense fallback={<p className="wrap py-24 text-mist">{t.common.loading}</p>}>{node}</Suspense>
-        </Layout>
-      </MotionConfig>
-    </LazyMotion>
+    </Layout>
   );
 }

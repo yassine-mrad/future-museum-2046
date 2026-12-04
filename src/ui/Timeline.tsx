@@ -1,5 +1,4 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { m, AnimatePresence } from 'framer-motion';
 import { DISCOVERIES, type Discovery, type Era } from '../content/discoveries';
 import { ROOMS, roomById, type RoomId } from '../content/rooms';
 import { t } from '../i18n';
@@ -135,8 +134,7 @@ export function Timeline({ withFilters = false, initialYear = 2026 }: { withFilt
         {items.length === 0 ? (
           <p className="text-mist">{t.timeline.empty}</p>
         ) : (
-          <AnimatePresence mode="wait">
-            <m.div key={selected} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+          <div key={selected} className="fm-fade">
               <h3 className="font-display text-step-3 tabular-nums">{selected}</h3>
               <ul className="mt-4 grid gap-6 md:grid-cols-2">
                 {items.map((d) => (
@@ -150,8 +148,7 @@ export function Timeline({ withFilters = false, initialYear = 2026 }: { withFilt
                   </li>
                 ))}
               </ul>
-            </m.div>
-          </AnimatePresence>
+          </div>
         )}
       </div>
     </div>

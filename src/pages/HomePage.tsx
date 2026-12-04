@@ -1,4 +1,3 @@
-import { m } from 'framer-motion';
 import { useRuntime } from '../app/context';
 import { discoveryById } from '../content/discoveries';
 import { ROOMS } from '../content/rooms';
@@ -25,15 +24,14 @@ function Hero() {
     <section className="wrap pt-10 pb-16 md:pt-16" aria-labelledby="hero-title">
       <h1 id="hero-title">
         <span className="block font-display text-step-2 font-semibold text-mist">{t.brand.name.replace(' 2046', '')}</span>{' '}
-        <m.span className="mt-3 block font-display text-[length:var(--text-giant)] leading-[0.86] font-bold tracking-tight text-ivory"
-          initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}>
+        <span className="fm-rise mt-3 block font-display text-[length:var(--text-giant)] leading-[0.86] font-bold tracking-tight text-ivory">
           2046
-        </m.span>
+        </span>
       </h1>
       {/* 2026 sits exactly halfway between 2006 and 2046: the visitor stands on the threshold. */}
       <div aria-hidden="true" className="relative mt-8 h-10">
-        <m.div className="absolute top-4 start-0 h-px w-1/2 origin-left bg-amber" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.8, delay: 0.3 }} />
-        <m.div className="absolute top-4 start-1/2 w-1/2 origin-left border-t border-dashed border-cyan" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.8, delay: 1.0 }} />
+        <div className="fm-draw absolute top-4 start-0 h-px w-1/2 origin-left bg-amber" />
+        <div className="fm-draw fm-delay absolute top-4 start-1/2 w-1/2 origin-left border-t border-dashed border-cyan" />
         <span className="absolute top-0 start-1/2 h-9 w-px -translate-x-1/2 bg-ivory shadow-[0_0_16px_3px_rgb(242_235_221/0.45)]" />
         <span className="absolute top-6 start-0 font-display text-sm text-amber">2006</span>
         <span className="absolute top-6 start-1/2 ms-3 font-display text-sm text-ivory">2026</span>
