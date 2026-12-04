@@ -7,14 +7,6 @@ import { relativeTime } from '../lib/text';
 import type { ChannelStats } from '../p2p/types';
 import { Field, PageHeader } from '../ui/primitives';
 
-const COMPARE = [
-  ['Où vivent les données', 'Dans une base centrale, chez l’hébergeur', 'Dans le navigateur de chaque visiteur'],
-  ['Qui transporte les modifications', 'Le serveur reçoit et redistribue tout', 'Les navigateurs, directement (WebRTC)'],
-  ['Si le serveur tombe', 'Plus personne ne peut contribuer', 'Le musée reste utilisable, hors connexion compris'],
-  ['Infrastructure à maintenir', 'API, base de données, sauvegardes, montée en charge', 'Un hébergement statique et un service de mise en relation'],
-  ['Limites', 'Coût et dépendance au fournisseur', 'Disponibilité des pairs, identités non vérifiées, maillage limité à quelques dizaines de visiteurs par salon'],
-];
-
 export default function NetworkPage() {
   const rt = useRuntime();
   const conn = useStore(rt.connection.state);
@@ -89,18 +81,18 @@ export default function NetworkPage() {
             )}
             <figure className="mt-6 overflow-x-auto">
               <svg viewBox="0 0 640 200" role="img" aria-labelledby="diag-title" className="min-w-[32rem] w-full">
-                <title id="diag-title">Le navigateur A et le navigateur B échangent leurs données directement par un canal WebRTC ; le service de mise en relation ne voit que les informations de connexion chiffrées.</title>
+                <title id="diag-title">{t.network.diagram.title}</title>
                 <rect x="10" y="120" width="150" height="60" rx="4" fill="none" stroke="currentColor" className="text-ivory" />
-                <text x="85" y="156" textAnchor="middle" className="fill-ivory font-display text-[18px]">Navigateur A</text>
+                <text x="85" y="156" textAnchor="middle" className="fill-ivory font-display text-[18px]">{t.network.diagram.a}</text>
                 <rect x="480" y="120" width="150" height="60" rx="4" fill="none" stroke="currentColor" className="text-ivory" />
-                <text x="555" y="156" textAnchor="middle" className="fill-ivory font-display text-[18px]">Navigateur B</text>
+                <text x="555" y="156" textAnchor="middle" className="fill-ivory font-display text-[18px]">{t.network.diagram.b}</text>
                 <line x1="160" y1="150" x2="480" y2="150" stroke="currentColor" strokeWidth="3" className="text-cyan" />
-                <text x="320" y="140" textAnchor="middle" className="fill-cyan text-[14px]">Données du musée (WebRTC, chiffré DTLS)</text>
+                <text x="320" y="140" textAnchor="middle" className="fill-cyan text-[14px]">{t.network.diagram.data}</text>
                 <rect x="245" y="10" width="150" height="50" rx="4" fill="none" stroke="currentColor" strokeDasharray="5 5" className="text-mist" />
-                <text x="320" y="40" textAnchor="middle" className="fill-mist text-[14px]">Mise en relation</text>
+                <text x="320" y="40" textAnchor="middle" className="fill-mist text-[14px]">{t.network.diagram.signal}</text>
                 <line x1="85" y1="120" x2="260" y2="60" stroke="currentColor" strokeDasharray="4 6" className="text-mist" />
                 <line x1="555" y1="120" x2="380" y2="60" stroke="currentColor" strokeDasharray="4 6" className="text-mist" />
-                <text x="320" y="85" textAnchor="middle" className="fill-mist text-[12px]">offres SDP et candidats ICE chiffrés, une seule fois</text>
+                <text x="320" y="85" textAnchor="middle" className="fill-mist text-[12px]">{t.network.diagram.signalData}</text>
               </svg>
             </figure>
           </section>
@@ -126,9 +118,9 @@ export default function NetworkPage() {
             <h2 id="n-compare" className="text-step-2">{t.network.compareTitle}</h2>
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[36rem] text-sm">
-                <thead><tr className="text-mist"><th scope="col" className="py-2 text-start font-normal"></th><th scope="col" className="text-start font-normal">Client-serveur</th><th scope="col" className="text-start font-normal">Ce musée (pair-à-pair)</th></tr></thead>
+                <thead><tr className="text-mist">{t.network.compareHead.map((h, i) => <th key={i} scope="col" className="py-2 text-start font-normal">{h}</th>)}</tr></thead>
                 <tbody className="divide-y divide-line align-top">
-                  {COMPARE.map(([k, a, b]) => <tr key={k}><th scope="row" className="py-3 pe-4 text-start font-normal text-mist">{k}</th><td className="py-3 pe-4">{a}</td><td className="py-3">{b}</td></tr>)}
+                  {t.network.compare.map(([k, a, b]) => <tr key={k}><th scope="row" className="py-3 pe-4 text-start font-normal text-mist">{k}</th><td className="py-3 pe-4">{a}</td><td className="py-3">{b}</td></tr>)}
                 </tbody>
               </table>
             </div>

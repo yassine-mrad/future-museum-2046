@@ -79,7 +79,7 @@ export function Timeline({ withFilters = false, initialYear = 2026 }: { withFilt
               const target = activeYears.find((y) => y >= d && y < (d === 2006 ? 2010 : d + 10));
               return (
                 <button key={d} type="button" className="btn btn-ghost !min-h-10 !py-1.5 !text-base" disabled={target === undefined} onClick={() => focusYear(target)}>
-                  {d === 2006 ? '2006' : `Années ${d}`}
+                  {t.timeline.decadeLabel(d)}
                 </button>
               );
             })}

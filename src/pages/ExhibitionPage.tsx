@@ -57,7 +57,7 @@ function ItemView({ item, onRemove }: { item: ExhibitItem; onRemove: () => void 
       <div className="flex flex-wrap items-center gap-3">
         <span className="font-display text-step-1 tabular-nums">{year}</span>
         <EraTag era={era} />
-        {item.kind === 'custom' && <span className="text-xs text-mist">{item.era === 'reel' ? 'Proposé comme réel par un visiteur, non vérifié' : ''}</span>}
+        {item.kind === 'custom' && <span className="text-xs text-mist">{item.era === 'reel' ? t.common.unverified : ''}</span>}
       </div>
       <h3 className="mt-1 text-step-2">
         {item.kind === 'curated' ? <a href={href(`/decouvertes/${item.discoveryId}`)} className="hover:text-amber">{title}</a> : title}
@@ -180,7 +180,7 @@ export default function ExhibitionPage({ id }: { id: string }) {
 
   return (
     <article className="wrap py-12">
-      <nav aria-label="Fil d’Ariane" className="text-sm text-mist"><a href={href('/expositions')} className="hover:text-ivory">{t.nav.exhibitions}</a></nav>
+      <nav aria-label={t.common.breadcrumb} className="text-sm text-mist"><a href={href('/expositions')} className="hover:text-ivory">{t.nav.exhibitions}</a></nav>
       <div className="mt-4 flex flex-wrap items-center gap-3 text-sm" aria-live="polite">
         <span className="text-mist">{t.common.room} {room.number}, {room.title}</span>
         {here.map((v) => <span key={v.peerId} className="rounded-sm border border-dashed border-cyan px-2 py-0.5 text-cyan">{t.exhibitions.liveEdit(v.name)}</span>)}

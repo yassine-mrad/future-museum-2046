@@ -5,6 +5,7 @@ import type { Person } from '../domain/schemas';
 import { createStore, type Store } from '../lib/store';
 import { randomPseudonym } from '../lib/text';
 import { navigate } from '../lib/router';
+import { t } from '../i18n';
 import { PeerConnectionManager } from '../p2p/connection';
 import { PresenceService } from '../services/presence';
 import { TourService } from '../services/tour';
@@ -84,7 +85,7 @@ export async function createRuntime(dbName?: string): Promise<Runtime> {
 
   const person = (): Person => {
     const u = user.get();
-    return { key: u.userKey, name: u.anonymous ? 'Visiteur anonyme' : u.name };
+    return { key: u.userKey, name: u.anonymous ? t.common.anonymous : u.name };
   };
   tours.setSelf(person());
 

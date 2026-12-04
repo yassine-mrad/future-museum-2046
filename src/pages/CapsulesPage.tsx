@@ -30,7 +30,7 @@ export default function CapsulesPage() {
     setError(undefined);
     try {
       const p = rt.person();
-      await rt.capsules.create(message, theme, anonymous ? { ...p, name: 'Visiteur anonyme' } : p);
+      await rt.capsules.create(message, theme, anonymous ? { ...p, name: t.common.anonymous } : p);
       setMessage('');
       setStatus(t.capsules.sent);
     } catch (err) {

@@ -29,7 +29,7 @@ export default function DiscoveryPage({ id }: { id: string }) {
 
   return (
     <article className="wrap py-12 md:py-20">
-      <nav aria-label="Fil d’Ariane" className="text-sm text-mist">
+      <nav aria-label={t.common.breadcrumb} className="text-sm text-mist">
         <a href={href(`/salles/${room.id}`)} className="hover:text-ivory">{t.common.room} {room.number}, {room.title}</a>
       </nav>
       <div className={`mt-6 border-s-4 ps-6 md:ps-10 ${d.era === 'reel' ? 'border-amber' : 'border-dashed border-cyan'}`}>
