@@ -45,6 +45,9 @@ when web fonts swapped (banner moved to a fixed panel; max CLS now 0.08).
 ### After adding the curated collections (same day)
 Main JS 615.23 kB (193.67 kB gzip), +22 kB from 17 new discoveries and the collection list on the home page. The collection pages are lazy chunks (1.81 kB and 5.49 kB). Lighthouse was not re-run after this change.
 
+### Imagery
+The 91 illustrations total 2.1 MB at both sizes. Each image is 600×400 or 800×450 (covers) at about 5 to 30 kB, and the large variant is only fetched on wide screens or in the fullscreen viewer. Images are lazy-loaded with explicit dimensions, so they cause no layout shift. Only the six small covers (60 kB) are precached; other images are cached the first time they are viewed. Main JS after this change: 618.92 kB (195.65 kB gzip). Lighthouse was not re-run.
+
 ## Not measured
 Field data (real-user INP/LCP), Safari and Firefox, energy consumption, network bytes of a long collaborative session.
 

@@ -1,8 +1,8 @@
 import type { Room, RoomError } from 'trystero';
 
 export const APP_ID = 'future-museum-2046/nuit-de-l-info-2026';
-/** Upper bound for any single incoming transfer; per-channel caps are much lower. */
-export const MAX_RECEIVE_BYTES = 4 * 1024 * 1024;
+/** Upper bound for any single incoming transfer: the largest channel cap (the sync-up handshake diff, which can carry images). */
+export const MAX_RECEIVE_BYTES = 16 * 1024 * 1024;
 
 export interface SignalingInfo {
   strategy: 'nostr' | 'ws-relay';

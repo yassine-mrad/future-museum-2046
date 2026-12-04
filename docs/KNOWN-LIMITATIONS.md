@@ -23,6 +23,11 @@
 ## Hosting
 - Netlify injects its toolbar script (`/.netlify/scripts/hud`) into the served page; it tries to run inline code, which the app's CSP blocks (a console error, no effect on the museum). It can be turned off in the Netlify site settings.
 
+## Images
+- Museum images are original, abstract illustrations, not photographs of the real events.
+- Offline, only images already viewed (plus the six collection covers) are available; others show a placeholder.
+- One run of the full browser suite saw a timing failure in the first two-browser test (an edit not received within 15 s). It passed in all other runs (3 isolated, 2 file runs, 1 full suite).
+
 ## Collections
 - A community copy is a snapshot: later changes to a curated collection (in a new app version) are not merged into existing copies.
 - Votes apply to curated discoveries only; visitor-made pieces can receive reactions through their exhibition, not votes.

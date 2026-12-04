@@ -8,6 +8,8 @@ import { voteId } from '../domain/schemas';
 import { t } from '../i18n';
 import { href } from '../lib/router';
 import { useStore } from '../lib/store';
+import { discoveryImage } from '../content/images';
+import { Picture } from '../ui/Picture';
 import { EraTag, SourceLink } from '../ui/primitives';
 
 export default function DiscoveryPage({ id }: { id: string }) {
@@ -33,7 +35,11 @@ export default function DiscoveryPage({ id }: { id: string }) {
       <nav aria-label={t.common.breadcrumb} className="text-sm text-mist">
         <a href={href(`/salles/${room.id}`)} className="hover:text-ivory">{t.common.room} {room.number}, {room.title}</a>
       </nav>
-      <div className={`mt-6 border-s-4 ps-6 md:ps-10 ${d.era === 'reel' ? 'border-amber' : 'border-dashed border-cyan'}`}>
+      <figure className="mt-6">
+        <Picture image={discoveryImage(d)} era={d.era} eager sizes="(min-width: 1280px) 76rem, 100vw" className="aspect-[21/9] w-full rounded-sm border border-line" />
+        <figcaption className="mt-2 text-xs text-mist">{t.images.credit}, {t.images.license}</figcaption>
+      </figure>
+      <div className={`mt-10 border-s-4 ps-6 md:ps-10 ${d.era === 'reel' ? 'border-amber' : 'border-dashed border-cyan'}`}>
         <div className="flex flex-wrap items-center gap-4">
           <span className="font-display text-step-4 leading-none tabular-nums">{d.year}</span>
           <EraTag era={d.era} long />

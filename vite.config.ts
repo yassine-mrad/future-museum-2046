@@ -1,4 +1,5 @@
 /// <reference types="vitest/config" />
+import { readdirSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -11,6 +12,9 @@ function serviceWorkerManifest(): Plugin {
     generateBundle(_, bundle) {
       // Font subsets for scripts the French UI never uses are left to runtime caching (unicode-range loads them on demand).
       const files = Object.keys(bundle).filter((f) => !f.endsWith('.map') && f !== 'sw.js' && !/-(cyrillic|greek|vietnamese)(-ext)?-wght/.test(f));
+      // Small collection covers are precached so collection pages keep their hero offline; other images are cached when first viewed.
+      const covers = readdirSync('public/images/covers').filter((f) => f.endsWith('-800.webp')).map((f) => `images/covers/${f}`);
+      files.push(...covers);
       const version = Date.now().toString(36);
       this.emitFile({
         type: 'asset',

@@ -7,7 +7,7 @@ import type { MuseumDB } from '../storage/db';
 import { PERSISTENCE_ORIGIN } from '../storage/ydoc-persistence';
 import type { Channel, CollaborationTransport, PeerId } from '../p2p/types';
 
-export const CAPS = { sv: 64 * 1024, syncUp: 2 * 1024 * 1024, docUp: 256 * 1024, rec: 1024 * 1024 } as const;
+export const CAPS = { sv: 64 * 1024, syncUp: 16 * 1024 * 1024, docUp: 256 * 1024, rec: 1024 * 1024 } as const;
 const BATCH_MS = 40;
 const ANTI_ENTROPY_MS = 90_000;
 const PUSH_BATCH = 200;

@@ -1,5 +1,7 @@
 import { useRuntime } from '../app/context';
 import { COLLECTIONS } from '../content/collections';
+import { collectionCover } from '../content/images';
+import { Picture } from '../ui/Picture';
 import { discoveryById } from '../content/discoveries';
 import { ROOMS } from '../content/rooms';
 import { t } from '../i18n';
@@ -83,7 +85,10 @@ function Collections() {
       <p className="mt-2 text-mist">{t.home.collectionsBody}</p>
       <ul className="mt-8 grid gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
         {COLLECTIONS.map((c) => (
-          <li key={c.id} className="border-t border-line pt-4">
+          <li key={c.id} className="group">
+            <a href={href(`/collections/${c.slug}`)} tabIndex={-1} aria-hidden="true" className="mb-3 block overflow-hidden rounded-sm border border-line">
+              <Picture image={collectionCover(c)} sizes="(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 100vw" className="aspect-video w-full transition-transform duration-300 group-hover:scale-[1.03]" />
+            </a>
             <a href={href(`/collections/${c.slug}`)} className="font-display text-step-2 leading-tight hover:text-amber">{c.title}</a>
             <p className="mt-1 text-mist">{c.tagline}</p>
           </li>

@@ -67,7 +67,9 @@ export default function ExhibitionsPage() {
                 const room = roomById(ex.theme)!;
                 return (
                   <li key={ex.id} className="relative flex gap-5 py-6">
-                    <RoomMotif room={room} className="hidden h-20 w-20 shrink-0 text-amber/40 sm:block" />
+                    {ex.cover
+                      ? <img src={ex.cover} alt="" className="hidden h-20 w-28 shrink-0 rounded-sm border border-line object-cover sm:block" />
+                      : <RoomMotif room={room} className="hidden h-20 w-20 shrink-0 text-amber/40 sm:block" />}
                     <div className="min-w-0 flex-1">
                       <p className="text-sm text-mist">{t.common.room} {room.number}, {room.title}</p>
                       <a href={href(`/expositions/${ex.id}`)} className="mt-1 block font-display text-step-2 leading-tight hover:text-amber">{ex.title}</a>

@@ -15,6 +15,8 @@
 
 - [x] Six curated collections, collection pages, timeline filter, community copies with invite, reactions and votes
 
+- [x] Imagery: 91 original illustrations, responsive images, fullscreen gallery, placeholders, visitor covers, 12-image limit, 16 MiB handshake cap
+
 ## Open (need a human or an external resource)
 - [x] Deployed to https://future-museum-2046.netlify.app and verified with a live two-browser P2P check
 - [ ] Manual cross-network test on two real devices (docs/DEMO-GUIDE.md)

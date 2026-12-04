@@ -2,9 +2,12 @@ import * as Y from 'yjs';
 import type { RoomId } from '../content/rooms';
 import { cleanText, textDiff } from '../lib/text';
 import { createStore } from '../lib/store';
+import { t } from '../i18n';
 import {
   ExhibitItemSchema,
   ExhibitionSchema,
+  ImageDataUrlSchema,
+  MAX_IMAGES_PER_EXHIBITION,
   type ExhibitItem,
   type Exhibition,
   type LogEntry,
@@ -147,6 +150,7 @@ export class ExhibitionRepository {
     const m = this.root.get(id);
     const items = m?.get('items');
     if (!(items instanceof Y.Map)) throw new Error('Exposition introuvable.');
+    if (input.kind === 'custom' && input.image) this.assertImageRoom(id);
     const item = {
       ...input,
       ...(input.kind === 'custom' ? { title: cleanText(input.title, 100), text: cleanText(input.text, 1200), imageAlt: input.imageAlt ? cleanText(input.imageAlt, 200) : undefined } : {}),
@@ -162,6 +166,27 @@ export class ExhibitionRepository {
       this.touch(m!, by, 'add-item', parsed.data.kind === 'custom' ? parsed.data.title : parsed.data.discoveryId);
     }, LOCAL_ORIGIN);
     return parsed.data.id;
+  }
+
+  /** Sets or clears the visitor cover. The image must already be a compressed, validated data URL. */
+  setCover(id: string, cover: { image: string; alt: string } | undefined, by: Person): void {
+    const m = this.root.get(id);
+    if (!m) throw new Error('Exposition introuvable.');
+    if (cover) {
+      if (!m.get('cover')) this.assertImageRoom(id);
+      const image = ImageDataUrlSchema.parse(cover.image);
+      const alt = cleanText(cover.alt, 200);
+      if (!alt) throw new Error(t.images.altRequired);
+      this.doc.transact(() => { m.set('cover', image); m.set('coverAlt', alt); this.touch(m, by, 'cover'); }, LOCAL_ORIGIN);
+    } else {
+      this.doc.transact(() => { m.delete('cover'); m.delete('coverAlt'); this.touch(m, by, 'cover'); }, LOCAL_ORIGIN);
+    }
+  }
+
+  private assertImageRoom(id: string) {
+    const ex = this.get(id);
+    const count = (ex?.cover ? 1 : 0) + (ex?.items.filter((i) => i.kind === 'custom' && i.image).length ?? 0);
+    if (count >= MAX_IMAGES_PER_EXHIBITION) throw new Error(t.images.limit(MAX_IMAGES_PER_EXHIBITION));
   }
 
   removeItem(id: string, itemId: string, by: Person): void {
@@ -198,6 +223,8 @@ export class ExhibitionRepository {
       description: String(m.get('description') ?? ''),
       theme: m.get('theme'),
       basedOn: m.get('basedOn'),
+      cover: m.get('cover'),
+      coverAlt: m.get('coverAlt'),
       createdBy: m.get('createdBy'),
       createdAt: m.get('createdAt'),
       // invalid items/log entries are dropped individually so one bad entry doesn't hide the exhibition

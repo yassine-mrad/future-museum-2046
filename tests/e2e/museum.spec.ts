@@ -183,3 +183,42 @@ test.describe('Curated collections', () => {
     await context.close();
   });
 });
+
+test.describe('Museum imagery', () => {
+  test('covers and discovery images load; the gallery opens fullscreen and works with the keyboard', async ({ browser, room }) => {
+    const { page, context } = await openPeer(await browser.newContext(), room, 'solo', false);
+    await page.goto(page.url().replace(/#.*/, '#/collections/au-dela-de-la-terre'));
+    const cover = page.locator('header img').first();
+    await expect(cover).toHaveAttribute('src', /images\/covers\/au-dela-de-la-terre-800\.webp/);
+    await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+
+    const gallery = page.getByTestId('gallery');
+    await gallery.scrollIntoViewIfNeeded();
+    const first = gallery.getByRole('button').first();
+    await first.click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText('1 sur 15')).toBeVisible();
+    await page.keyboard.press('ArrowRight');
+    await expect(dialog.getByText('2 sur 15')).toBeVisible();
+    await expect(dialog.locator('img')).toHaveAttribute('src', /-1200\.webp$/);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(first).toBeFocused();
+
+    await page.goto(page.url().replace(/#.*/, '#/decouvertes/jwst'));
+    const hero = page.locator('figure img').first();
+    await expect.poll(() => hero.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(page.locator('figure figcaption').first()).toContainText('Illustration originale générée pour Future Museum 2046');
+    await context.close();
+  });
+
+  test('a missing image shows an accessible placeholder instead of a broken picture', async ({ browser, room }) => {
+    const context = await browser.newContext({ serviceWorkers: 'block' });
+    await context.route(/\/images\/discoveries\//, (r) => r.abort());
+    const { page } = await openPeer(context, room, 'no-images', false);
+    await page.goto(page.url().replace(/#.*/, '#/decouvertes/curiosity'));
+    await expect(page.getByRole('img', { name: 'Illustration évoquant « Curiosity se pose sur Mars »' })).toContainText('Image indisponible');
+    await context.close();
+  });
+});

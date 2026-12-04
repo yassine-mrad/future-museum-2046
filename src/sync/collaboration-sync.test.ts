@@ -144,6 +144,20 @@ describe('CollaborationSyncService (loopback)', () => {
     expect(b.exhibitions.get(id)?.title).toBe('Toujours stable');
   });
 
+  it('a late joiner receives an image-rich museum larger than 2 MiB in the handshake', async () => {
+    const net = new LoopbackNetwork();
+    const a = await node(net, 'A');
+    const image = `data:image/webp;base64,${'A'.repeat(100_000)}`;
+    for (let i = 0; i < 25; i++) {
+      const id = a.exhibitions.create({ title: `Galerie ${i}`, description: '', theme: 'culture' }, alice);
+      a.exhibitions.setCover(id, { image, alt: 'couverture' }, alice);
+    }
+    expect(Y.encodeStateAsUpdate(a.doc).byteLength).toBeGreaterThan(2 * 1024 * 1024);
+    const b = await node(net, 'B');
+    await vi.waitFor(() => expect(b.exhibitions.list()).toHaveLength(25), { timeout: 5000 });
+    expect(b.exhibitions.list().every((e) => e.cover === image)).toBe(true);
+  });
+
   it('drops invalid exhibition data written into the shared document by a hostile peer', async () => {
     const doc = new Y.Doc();
     const repo = new ExhibitionRepository(doc);

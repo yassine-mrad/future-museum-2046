@@ -14,7 +14,7 @@
 | Channel | Payload | Cap | Rate (per peer) | Purpose |
 |---|---|---|---|---|
 | `sync-sv` | Yjs state vector (binary) | 64 KiB | 30/s, burst 120 | "here is what I have" |
-| `sync-up` | Yjs diff (binary) | 2 MiB | 2/s, burst 10 | answer to a state vector |
+| `sync-up` | Yjs diff (binary) | 16 MiB (Trystero chunks it) | 2/s, burst 10 | answer to a state vector; may carry many visitor images |
 | `doc-up` | Yjs incremental update (binary) | 256 KiB | 60/s, burst 240 | live edits, batched 40 ms |
 | `rec` | `{v:1,t:'have',ids}` / `{v:1,t:'push',records}` | 1 MiB | 10/s, burst 60 | capsule/vote/reaction set sync |
 | `presence` | `{v:1,userKey,name,hue,where,tourId?}` | 2 KiB | 5/s, burst 20 | ephemeral presence |

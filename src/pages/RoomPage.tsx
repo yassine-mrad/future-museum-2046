@@ -2,6 +2,8 @@ import { discoveriesOfRoom } from '../content/discoveries';
 import { ROOMS, roomById } from '../content/rooms';
 import { t } from '../i18n';
 import { href } from '../lib/router';
+import { discoveryImage } from '../content/images';
+import { Picture } from '../ui/Picture';
 import { EraTag, RoomMotif } from '../ui/primitives';
 
 export default function RoomPage({ id }: { id: string }) {
@@ -38,13 +40,18 @@ export default function RoomPage({ id }: { id: string }) {
         <h2 id="room-discoveries" className="text-step-3">{t.room.discoveries}</h2>
         <ol className="relative mt-10 border-s border-line ps-8">
           {list.map((d, i) => (
-            <li key={d.id} className="relative pb-12">
+            <li key={d.id} className="relative pb-14">
               {i === firstFuture && (
                 <p aria-hidden="true" className="-ms-8 mb-8 flex items-center gap-3 font-display text-ivory">
                   <span className="h-px w-6 bg-ivory shadow-[0_0_12px_2px_rgb(242_235_221/0.4)]" />2026
                 </p>
               )}
               <span aria-hidden="true" className={`absolute -start-[2.4rem] top-2.5 h-3 w-3 rounded-full ${d.era === 'reel' ? 'bg-amber' : 'border border-dashed border-cyan bg-night'}`} />
+              <div className="grid gap-6 md:grid-cols-[minmax(0,16rem)_1fr]">
+              <a href={href(`/decouvertes/${d.id}`)} tabIndex={-1} aria-hidden="true" className="block overflow-hidden rounded-sm border border-line">
+                <Picture image={discoveryImage(d)} era={d.era} sizes="(min-width: 768px) 16rem, 100vw" className="aspect-[3/2] w-full" />
+              </a>
+              <div>
               <div className="flex flex-wrap items-center gap-3">
                 <span className="font-display text-step-2 tabular-nums">{d.year}</span>
                 <EraTag era={d.era} />
@@ -54,6 +61,8 @@ export default function RoomPage({ id }: { id: string }) {
               </h3>
               <p className="measure mt-2 text-mist">{d.summary}</p>
               <p className="measure mt-3 text-sm"><span className="text-mist">{t.common.impact} : </span>{d.impact}</p>
+              </div>
+              </div>
             </li>
           ))}
         </ol>

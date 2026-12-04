@@ -16,7 +16,7 @@ Anyone who knows (or guesses) a room code can join it and send arbitrary bytes. 
 | Duplicate detection (idempotent CRDT/sets; 10 s fingerprint window for JSON) | `guarded-transport.ts` |
 | Text sanitisation (control and bidi-override characters stripped, lengths capped); **text-only rendering** (React escaping, no `dangerouslySetInnerHTML`, enforced by lint) | `lib/text.ts`, `eslint.config.js` |
 | Links: `https:` only, `rel="noopener noreferrer nofollow"` | `safeHttpsUrl` |
-| Images: PNG/JPEG/WebP only, ≤ 8 MB input, decoded and **re-encoded through a canvas** (strips EXIF/GPS and non-image payloads), ≤ 110 kB data URL, regex-validated on receipt; no remote image URLs | `lib/image.ts`, `schemas.ts` |
+| Images (piece images and exhibition covers): PNG/JPEG/WebP only, at most 12 per exhibition, ≤ 8 MB input, decoded and **re-encoded through a canvas** (strips EXIF/GPS and non-image payloads), ≤ 110 kB data URL, regex-validated on receipt; no remote image URLs | `lib/image.ts`, `schemas.ts` |
 | Strict Content-Security-Policy in production (`script-src 'self'`, no eval, `object-src 'none'`); zod JIT disabled to comply | `vite.config.ts`, `schemas.ts` |
 | No secrets in the frontend; no TURN credentials; test hooks only in `VITE_E2E=1` builds | — |
 

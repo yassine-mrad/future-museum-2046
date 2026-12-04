@@ -13,6 +13,7 @@ import { relativeTime, safeHttpsUrl, textDiff } from '../lib/text';
 import { EraTag, Field, LiveMark } from '../ui/primitives';
 import { Reactions } from '../ui/Reactions';
 import { VoteButton } from '../ui/VoteButton';
+import { Gallery } from '../ui/Gallery';
 import { useExhibitions } from './ExhibitionsPage';
 
 /**
@@ -110,6 +111,35 @@ function AddCurated({ onAdd }: { onAdd: (discoveryId: string, note: string) => v
   );
 }
 
+/** Cover editor: the file is compressed on this device before it enters the shared document. */
+function CoverField({ hasCover, onSet, onRemove }: { hasCover: boolean; onSet: (image: string, alt: string) => void; onRemove: () => void }) {
+  const [image, setImage] = useState<string>();
+  const [alt, setAlt] = useState('');
+  const [error, setError] = useState<string>();
+  return (
+    <div className="space-y-3">
+      <Field id="cover-file" label={t.images.coverLabel}>
+        <input id="cover-file" type="file" accept="image/png,image/jpeg,image/webp"
+          onChange={async (e) => {
+            const file = e.target.files?.[0];
+            setError(undefined);
+            if (!file) return setImage(undefined);
+            try { setImage(await compressImage(file)); } catch (err) { setError((err as Error).message); e.target.value = ''; }
+          }} />
+      </Field>
+      {image && (
+        <>
+          <img src={image} alt="" className="max-h-32 rounded border border-line" />
+          <Field id="cover-alt" label={t.exhibitions.itemImageAlt}><input id="cover-alt" maxLength={200} value={alt} onChange={(e) => setAlt(e.target.value)} /></Field>
+          <button type="button" className="btn btn-ghost" onClick={() => { try { onSet(image, alt); setImage(undefined); setAlt(''); } catch (err) { setError((err as Error).message); } }}>{t.images.coverSet}</button>
+        </>
+      )}
+      {hasCover && !image && <button type="button" className="btn btn-ghost" onClick={onRemove}>{t.images.coverRemove}</button>}
+      {error && <p role="alert" className="text-alert">{error}</p>}
+    </div>
+  );
+}
+
 function AddCustom({ onAdd }: { onAdd: (v: { title: string; year: number; era: 'reel' | 'futur'; text: string; image?: string; imageAlt?: string; reference?: string }) => void }) {
   const [title, setTitle] = useState('');
   const [year, setYear] = useState(2040);
@@ -124,7 +154,7 @@ function AddCustom({ onAdd }: { onAdd: (v: { title: string; year: number; era: '
     e.preventDefault();
     setError(undefined);
     if (reference && !safeHttpsUrl(reference)) return setError('Le lien doit commencer par https://');
-    if (image && !imageAlt.trim()) return setError('Décrivez l’image pour les personnes qui ne la voient pas.');
+    if (image && !imageAlt.trim()) return setError(t.images.altRequired);
     onAdd({ title, year, era, text, image, imageAlt: image ? imageAlt : undefined, reference: reference ? safeHttpsUrl(reference) : undefined });
     setTitle(''); setText(''); setImage(undefined); setImageAlt(''); setReference('');
   };
@@ -183,6 +213,10 @@ export default function ExhibitionPage({ id }: { id: string }) {
   const here = visitors.filter((v) => v.where.path === `/expositions/${id}`);
   const me = rt.person();
   const source = ex.basedOn ? collectionById(ex.basedOn) : undefined;
+  const visitorImages = [
+    ...(ex.cover ? [{ thumb: ex.cover, full: ex.cover, alt: ex.coverAlt ?? '', caption: ex.coverAlt ?? ex.title }] : []),
+    ...ex.items.flatMap((i) => (i.kind === 'custom' && i.image ? [{ thumb: i.image, full: i.image, alt: i.imageAlt ?? '', caption: i.title, credit: t.exhibitions.addedBy(i.addedBy.name) }] : [])),
+  ];
   const guard = (fn: () => void) => { try { setError(undefined); fn(); } catch (e) { setError((e as Error).message); } };
 
   return (
@@ -194,6 +228,12 @@ export default function ExhibitionPage({ id }: { id: string }) {
         {here.map((v) => <span key={v.peerId} className="rounded-sm border border-dashed border-cyan px-2 py-0.5 text-cyan">{t.exhibitions.liveEdit(v.name)}</span>)}
         <LiveMark at={remote[id]}><span className="text-cyan" data-testid="remote-change">{t.exhibitions.remoteChange}</span></LiveMark>
       </div>
+
+      {ex.cover && (
+        <figure className="mt-6">
+          <img src={ex.cover} alt={ex.coverAlt ?? ''} className="aspect-[21/9] w-full rounded-sm border border-line object-cover" data-testid="exhibition-cover" />
+        </figure>
+      )}
 
       <div className="mt-6 grid gap-12 lg:grid-cols-[1fr_20rem]">
         <div className="space-y-6">
@@ -213,6 +253,12 @@ export default function ExhibitionPage({ id }: { id: string }) {
               {ex.items.map((item) => <ItemView key={item.id} item={item} onRemove={() => rt.exhibitions.removeItem(id, item.id, me)} />)}
             </ul>
             {error && <p role="alert" className="mt-4 text-alert">{error}</p>}
+            {visitorImages.length > 0 && (
+              <section className="mt-10" aria-labelledby="visitor-gallery">
+                <h3 id="visitor-gallery" className="mb-4 text-step-1">{t.images.visitorGallery}</h3>
+                <Gallery label={t.images.visitorGallery} items={visitorImages} />
+              </section>
+            )}
             <div className="mt-10 grid gap-8 md:grid-cols-2">
               <section className="panel p-5" aria-labelledby="add-curated-title">
                 <h3 id="add-curated-title" className="mb-4 text-step-1">{t.exhibitions.addCurated}</h3>
@@ -227,6 +273,7 @@ export default function ExhibitionPage({ id }: { id: string }) {
         </div>
 
         <aside className="space-y-10">
+          <CoverField hasCover={!!ex.cover} onSet={(image, alt) => rt.exhibitions.setCover(id, { image, alt }, me)} onRemove={() => rt.exhibitions.setCover(id, undefined, me)} />
           <div className="space-y-3">
             <p className="text-sm text-mist">{t.exhibitions.shareHint}</p>
             <button type="button" className="btn btn-ghost" onClick={() => void navigator.clipboard?.writeText(inviteUrl(roomCode, `/expositions/${id}`)).then(() => setCopied(true))}>

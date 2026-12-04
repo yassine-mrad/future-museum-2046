@@ -17,6 +17,8 @@ browsers of connected visitors, and those copies then belong to them too. There 
 
 Curated collections (`src/content/collections.ts`) are bundled and precached, so they work offline and are never written to IndexedDB. A community copy is a normal exhibition in the Y.Doc. Reactions on community exhibitions reuse the `reactions` table: the target id field is named `capsuleId` for protocol v1 compatibility.
 
+Visitor images (a piece image or an exhibition cover) are data URLs of at most 110 kB inside the Y.Doc, at most 12 per exhibition, so they are stored and synchronized like any other edit. A late joiner receives everything in the handshake diff, whose cap is 16 MiB. A unit test syncs a museum of more than 2 MiB.
+
 Mapping to the brief's entities: *exhibitions*, *discoveries* added to them and *contributions* (change log) are in the
 Y.Doc. Curated discoveries are static content bundled with the app.
 

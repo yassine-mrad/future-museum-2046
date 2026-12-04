@@ -271,3 +271,28 @@ test.describe('Collections over P2P', () => {
     await B.context.close();
   });
 });
+
+test.describe('Visitor images over P2P', () => {
+  test('a cover image compressed in browser A reaches browser B through the shared document', async ({ browser, room }) => {
+    const sharp = (await import('sharp')).default;
+    const png = await sharp({ create: { width: 900, height: 600, channels: 3, background: '#e9b44c' } }).png().toBuffer();
+    const A = await openPeer(await browser.newContext(), room, 'A');
+    const B = await openPeer(await browser.newContext(), room, 'B');
+    await waitForPeers(A, 1);
+    const id = await createExhibition(A, 'Galerie partagée');
+
+    await A.page.getByLabel('Image de couverture (facultatif)').setInputFiles({ name: 'salle.png', mimeType: 'image/png', buffer: png });
+    await A.page.locator('#cover-alt').fill('Une salle dorée');
+    await A.page.getByRole('button', { name: 'Définir comme couverture' }).click();
+    const coverA = await A.page.getByTestId('exhibition-cover').getAttribute('src');
+    expect(coverA).toMatch(/^data:image\/(webp|jpeg);base64,/);
+    expect(coverA!.length).toBeLessThanOrEqual(110_000);
+
+    await B.page.goto(B.page.url().replace(/#.*/, `#/expositions/${id}`));
+    await expect(B.page.getByTestId('exhibition-cover')).toHaveAttribute('src', coverA!);
+    await expect(B.page.getByRole('img', { name: 'Une salle dorée' }).first()).toBeVisible();
+    await expect(B.page.getByTestId('exhibition-log')).toContainText('a changé la couverture');
+    await A.context.close();
+    await B.context.close();
+  });
+});

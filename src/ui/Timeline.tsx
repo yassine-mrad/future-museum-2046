@@ -3,6 +3,8 @@ import { DISCOVERIES, type Discovery, type Era } from '../content/discoveries';
 import { ROOMS, roomById, type RoomId } from '../content/rooms';
 import { t } from '../i18n';
 import { hashQuery, href } from '../lib/router';
+import { discoveryImage } from '../content/images';
+import { Picture } from './Picture';
 import { EraTag } from './primitives';
 
 const FIRST = 2006;
@@ -153,13 +155,16 @@ export function Timeline({ withFilters = false, initialYear = 2026, collections 
               <h3 className="font-display text-step-3 tabular-nums">{selected}</h3>
               <ul className="mt-4 grid gap-6 md:grid-cols-2">
                 {items.map((d) => (
-                  <li key={d.id} className={`border-s-2 ps-5 ${d.era === 'reel' ? 'border-amber' : 'border-dashed border-cyan'}`}>
+                  <li key={d.id} className={`grid grid-cols-[6rem_1fr] gap-4 border-s-2 ps-5 sm:grid-cols-[9rem_1fr] ${d.era === 'reel' ? 'border-amber' : 'border-dashed border-cyan'}`}>
+                    <Picture image={discoveryImage(d)} era={d.era} sizes="9rem" className="aspect-[3/2] w-full rounded-sm border border-line" />
+                    <div>
                     <div className="flex flex-wrap items-center gap-3">
                       <EraTag era={d.era} />
                       <span className="text-sm text-mist">{t.common.room} {roomById(d.room)?.number}, {roomById(d.room)?.title}</span>
                     </div>
                     <a href={href(`/decouvertes/${d.id}`)} className="mt-2 block font-display text-step-2 hover:text-amber">{d.title}</a>
                     <p className="mt-2 text-mist">{d.summary}</p>
+                    </div>
                   </li>
                 ))}
               </ul>

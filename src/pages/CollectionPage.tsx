@@ -3,7 +3,10 @@ import { collectionBySlug, collectionDiscoveries, collectionsWithDiscovery, rela
 import { roomById } from '../content/rooms';
 import { t } from '../i18n';
 import { href, navigate } from '../lib/router';
-import { EraTag, RoomMotif, SourceLink } from '../ui/primitives';
+import { collectionCover, collectionGallery, discoveryImage } from '../content/images';
+import { Gallery } from '../ui/Gallery';
+import { Picture } from '../ui/Picture';
+import { EraTag, SourceLink } from '../ui/primitives';
 import { VoteButton } from '../ui/VoteButton';
 import { useExhibitions } from './ExhibitionsPage';
 
@@ -19,7 +22,7 @@ export default function CollectionPage({ slug }: { slug: string }) {
       </div>
     );
   }
-  const room = roomById(c.theme)!;
+  const cover = collectionCover(c);
   const ds = collectionDiscoveries(c);
   const reel = ds.filter((d) => d.era === 'reel').length;
   const firstFuture = ds.findIndex((d) => d.era === 'futur');
@@ -35,9 +38,10 @@ export default function CollectionPage({ slug }: { slug: string }) {
 
   return (
     <article>
-      <header className="relative overflow-hidden border-b border-line">
-        <RoomMotif room={room} className="pointer-events-none absolute -end-12 -top-8 h-[30rem] w-[30rem] text-cyan/15 md:end-8" />
-        <div className="wrap relative py-14 md:py-20">
+      <header className="relative isolate overflow-hidden border-b border-line">
+        <Picture image={cover} sizes="100vw" eager className="absolute inset-0 -z-10 h-full w-full" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/85 to-night/30" />
+        <div className="wrap relative py-16 md:py-28">
           <nav aria-label={t.common.breadcrumb} className="text-sm text-mist">
             <a href={href('/collections')} className="hover:text-ivory">{t.nav.collections}</a>
           </nav>
@@ -50,6 +54,7 @@ export default function CollectionPage({ slug }: { slug: string }) {
             <a className="btn btn-ghost" href={href(`/frise?collection=${c.slug}`)}>{t.collections.onTimeline}</a>
           </div>
           <p className="measure mt-4 text-sm text-mist">{t.collections.immutable}</p>
+          <p className="mt-8 text-xs text-mist">{cover.credit}, {cover.license}</p>
         </div>
       </header>
 
@@ -59,13 +64,18 @@ export default function CollectionPage({ slug }: { slug: string }) {
           {ds.map((d, i) => {
             const others = collectionsWithDiscovery(d.id).filter((o) => o.id !== c.id);
             return (
-              <li key={d.id} className="relative pb-12">
+              <li key={d.id} className="relative pb-14">
                 {i === firstFuture && (
                   <p aria-hidden="true" className="-ms-8 mb-8 flex items-center gap-3 font-display text-ivory">
                     <span className="h-px w-6 bg-ivory shadow-[0_0_12px_2px_rgb(242_235_221/0.4)]" />2026
                   </p>
                 )}
                 <span aria-hidden="true" className={`absolute -start-[2.4rem] top-2.5 h-3 w-3 rounded-full ${d.era === 'reel' ? 'bg-amber' : 'border border-dashed border-cyan bg-night'}`} />
+                <div className="grid gap-6 md:grid-cols-[minmax(0,20rem)_1fr]">
+                <a href={href(`/decouvertes/${d.id}`)} tabIndex={-1} aria-hidden="true" className="block overflow-hidden rounded-sm border border-line">
+                  <Picture image={discoveryImage(d)} era={d.era} sizes="(min-width: 768px) 20rem, 100vw" className="aspect-[3/2] w-full transition-transform duration-300 hover:scale-[1.03]" />
+                </a>
+                <div>
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="font-display text-step-2 tabular-nums">{d.year}</span>
                   <EraTag era={d.era} />
@@ -82,10 +92,22 @@ export default function CollectionPage({ slug }: { slug: string }) {
                   </p>
                 )}
                 <div className="mt-4"><VoteButton discoveryId={d.id} title={d.title} /></div>
+                </div>
+                </div>
               </li>
             );
           })}
         </ol>
+      </section>
+
+      <section className="wrap pb-14" aria-labelledby="col-gallery">
+        <h2 id="col-gallery" className="text-step-3">{t.images.galleryTitle}</h2>
+        <div className="mt-6">
+          <Gallery label={`${t.images.galleryTitle} : ${c.title}`} items={[
+            ...collectionGallery(c).map((img, n) => ({ thumb: img.src, full: img.full, alt: img.alt, caption: t.images.gallery(c.title, n + 1), credit: `${img.credit}, ${img.license}` })),
+            ...ds.map((d) => { const img = discoveryImage(d); return { thumb: img.src, full: img.full, alt: img.alt, caption: `${d.year}, ${d.title}`, credit: `${img.credit}, ${img.license}` }; }),
+          ]} />
+        </div>
       </section>
 
       <div className="wrap grid gap-14 md:grid-cols-2">

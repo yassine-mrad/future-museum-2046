@@ -20,6 +20,7 @@
 | PresenceService | `src/services/presence.ts` | ephemeral who/where; join/leave notices; route per peer |
 | TourService | `src/services/tour.ts` | guide-authoritative tour state; steps accepted only from the announcing peer; quizzes |
 | Runtime | `src/app/runtime.ts` | wires everything; UI accesses it through `useRuntime()` |
+| Images | `scripts/generate-images.mjs`, `src/content/images.ts`, `ui/Picture.tsx`, `ui/Gallery.tsx` | Build-time original illustrations (SVG scenes drawn per subject and rendered to WebP at 600/1200 px, or 800/1600 px for covers). Paths and credits are derived from content ids. Images are lazy-loaded with a placeholder on error, and the gallery is a native `<dialog>` |
 | Curated collections | `src/content/collections.ts` | 6 static, immutable thematic collections (zod-validated in tests) that reference discoveries by id. Community copies are ordinary Y.Doc exhibitions with an additive `basedOn` field, created with all their pieces in one transaction |
 
 ## Data flow for one edit

@@ -68,6 +68,9 @@ export type SharedRecord = Capsule | Reaction | Vote;
 // ── Exhibitions (projected out of the Y.Doc, validated on read) ──
 const IMAGE_DATA_URL = /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/]+=*$/;
 export const MAX_IMAGE_DATA_URL = 110_000;
+/** Cover + piece images per exhibition. Keeps one exhibition well under the sync and storage budget. */
+export const MAX_IMAGES_PER_EXHIBITION = 12;
+export const ImageDataUrlSchema = z.string().max(MAX_IMAGE_DATA_URL).regex(IMAGE_DATA_URL);
 
 export const ExhibitItemSchema = z.discriminatedUnion('kind', [
   z.object({
@@ -85,7 +88,7 @@ export const ExhibitItemSchema = z.discriminatedUnion('kind', [
     year: z.number().int().min(2006).max(2046),
     era: z.enum(['reel', 'futur']),
     text: z.string().max(1200),
-    image: z.string().max(MAX_IMAGE_DATA_URL).regex(IMAGE_DATA_URL).optional(),
+    image: ImageDataUrlSchema.optional(),
     imageAlt: z.string().max(200).optional(),
     reference: z.url({ protocol: /^https$/ }).max(500).optional(),
     addedBy: PersonSchema,
@@ -94,7 +97,7 @@ export const ExhibitItemSchema = z.discriminatedUnion('kind', [
 ]);
 export type ExhibitItem = z.infer<typeof ExhibitItemSchema>;
 
-export const LOG_ACTIONS = ['create', 'title', 'description', 'add-item', 'remove-item', 'theme'] as const;
+export const LOG_ACTIONS = ['create', 'title', 'description', 'add-item', 'remove-item', 'theme', 'cover'] as const;
 export const LogEntrySchema = z.object({
   id: uuid,
   at: timestamp,
@@ -111,6 +114,9 @@ export const ExhibitionSchema = z.object({
   theme: z.enum(ROOM_IDS),
   /** Curated collection this community exhibition was copied from (additive field; older peers ignore it). */
   basedOn: z.string().regex(/^collection-[a-z0-9-]+$/).optional(),
+  /** Visitor-chosen cover, compressed on their device (additive field). */
+  cover: ImageDataUrlSchema.optional(),
+  coverAlt: z.string().max(200).optional(),
   createdBy: PersonSchema,
   createdAt: timestamp,
   items: z.array(ExhibitItemSchema),

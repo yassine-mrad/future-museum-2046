@@ -3,7 +3,9 @@ import { COLLECTIONS, collectionDiscoveries } from '../content/collections';
 import { ROOMS, roomById, type RoomId } from '../content/rooms';
 import { t } from '../i18n';
 import { hashQuery, href } from '../lib/router';
-import { PageHeader, RoomMotif } from '../ui/primitives';
+import { collectionCover } from '../content/images';
+import { Picture } from '../ui/Picture';
+import { PageHeader } from '../ui/primitives';
 
 export default function CollectionsPage() {
   const initial = hashQuery().get('theme');
@@ -32,8 +34,10 @@ export default function CollectionsPage() {
             const reel = ds.filter((d) => d.era === 'reel').length;
             const room = roomById(c.theme)!;
             return (
-              <li key={c.id} className="group relative grid gap-6 py-8 md:grid-cols-[10rem_1fr_auto] md:items-center">
-                <RoomMotif room={room} className="hidden h-36 w-36 text-amber/40 transition-colors group-hover:text-cyan/70 md:block" />
+              <li key={c.id} className="group relative grid gap-6 py-8 md:grid-cols-[16rem_1fr_auto] md:items-center">
+                <a href={href(`/collections/${c.slug}`)} tabIndex={-1} aria-hidden="true" className="block overflow-hidden rounded-sm border border-line">
+                  <Picture image={collectionCover(c)} sizes="(min-width: 768px) 16rem, 100vw" className="aspect-video w-full transition-transform duration-300 group-hover:scale-[1.03]" />
+                </a>
                 <div className="min-w-0">
                   <p className="text-sm text-mist">{room.title}, {ds[0]!.year}–{ds.at(-1)!.year}</p>
                   <h2 className="mt-1 text-step-3">
