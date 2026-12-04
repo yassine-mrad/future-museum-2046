@@ -10,3 +10,11 @@
 - **Decision: P2P is opt-in on first visit.** WebRTC exposes the visitor's IP address to the peers they connect to, so the visitor chooses.
 - **Content sources.** All 32 sources for real discoveries were checked with HTTP requests. Seven URLs that were broken or blocked bots were replaced by working sources (Nature DOI, WMO, Wikipédia).
 - **Unit tests.** Loopback-network sync tests: 6/6 pass (`npx vitest run`).
+- **UI.** Design plan: midnight blue with ivory type. Amber marks documented content (solid lines) and cyan marks imagined content (dashed lines). Big Shoulders Display and Literata are self-hosted. The signature element is the timeline with 2026 as a lit threshold at the exact midpoint. Rooms are drawn as a floor plan rather than identical cards.
+- **Real P2P worked on the first run**: two Playwright contexts connected through the local ws-relay. The route reported by `getStats()` was `host`. The first failures were all test locators (`getByLabel('Titre')` also matched "Titre de la découverte").
+- **Convergence check bug (in the test, not the app).** `JSON.stringify` of `Y.Map.toJSON()` depends on the order updates were integrated. A canonical, key-sorted comparison showed the documents had converged. A `docCanonical` test hook was added.
+- **Offline bug fixed.** `vite preview` responses carry `Vary: Origin`. Module scripts are requested with an `Origin` header and the precache requests were not, so `caches.match` missed. Fixed with `ignoreVary: true`.
+- **Bundle.** The sourcemap breakdown showed framer-motion at about 380 kB of source for a single entrance animation. It was replaced with CSS keyframes: −92 kB minified, −33 kB gzip.
+- **Lighthouse mobile TBT of 3 s** was caused by service-worker precaching during the first load. Fixed by registering the service worker at idle time and precaching only the Latin font subsets. Also fixed: a CSP `eval` report from zod's JIT probe (`z.config({ jitless: true })`), the missing `robots.txt`, and CLS from the in-flow consent banner (now a fixed panel).
+- **Remaining mobile TBT variance** (79–97) also appeared with the service worker disabled. It is attributed to load on the development machine, documented in ECO-DESIGN.md, and not hidden.
+- **Final results:** 36/36 unit tests, 11/11 e2e tests; typecheck and lint clean; build OK.

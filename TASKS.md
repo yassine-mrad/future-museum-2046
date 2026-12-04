@@ -1,17 +1,19 @@
 # Tasks
 
 ## Done
-- [x] Phase 0: repository audit (empty repo, Node 24, npm 11, git 2.53, Playwright 1.65)
-- [x] Phase 1: verified Trystero 0.27 / Yjs 13.6 / Dexie 4.4 APIs from installed typings
-- [x] Phase 2: architecture, zod schemas, P2P protocol (channels), local DB schema v1
-- [x] Phase 4/5 core: Dexie storage, Y.Doc persistence, guarded transport, Trystero adapter, connection manager, sync service, presence, tours
-- [x] Unit tests for sync, convergence, validation (loopback)
+- [x] Phase 0: repository audit (empty repo; Node 24.14, npm 11.21, git 2.53, Playwright 1.65)
+- [x] Phase 1: Trystero 0.27 / Yjs 13.6 / Dexie 4.4 APIs verified from installed typings
+- [x] Phase 2: architecture, zod schemas, P2P channels, Dexie schema v1
+- [x] Phase 3: design tokens, navigation, homepage, six rooms, discovery pages, interactive timeline
+- [x] Phase 4: IndexedDB repositories, Y.Doc persistence + compaction, export/import, offline service worker
+- [x] Phase 5: signaling adapter, connection manager with backoff, guarded transport, Trystero adapter, route detection
+- [x] Phase 6: collaborative exhibitions, capsules + reactions, presence, guided tours + quizzes, voting
+- [x] Phase 7: 36 Vitest tests, 11 Playwright tests (4 real two-browser WebRTC)
+- [x] Phase 8: responsive check at 375 px, a11y (Lighthouse 100), performance fixes, CLS fix
+- [x] Phase 9: README + 8 docs in docs/
+- [x] Phase 10: typecheck, lint, unit, e2e, build, Lighthouse, final report
 
-## In progress
-- [ ] Phase 3/6: museum UI (home, rooms, timeline, discoveries, exhibitions, capsules, votes, tours, network, data)
-
-## Next
-- [ ] Phase 7: Playwright UI tests + real two-browser P2P tests
-- [ ] Phase 8: polish, accessibility pass, responsive checks
-- [ ] Phase 9: documentation set in docs/
-- [ ] Phase 10: build, typecheck, lint, tests, measurements, final report
+## Open (need a human or an external resource)
+- [ ] Deploy `dist/` to a static host and share the URL
+- [ ] Manual cross-network test on two real devices (docs/DEMO-GUIDE.md)
+- [ ] Optional: TURN server, English/Arabic translations, Firefox/Safari runs
