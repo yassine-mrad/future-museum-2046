@@ -26,7 +26,7 @@ In both windows, click **Rejoindre les visiteurs**. Give each visitor a pseudony
 8. **Data ownership (20 s).** **Mes données → Exporter**, then explain what happens if every copy is lost.
 
 ## Automated evidence
-`npm run test:e2e` drives the same flows with two isolated Chromium contexts over real WebRTC (11 tests) and saves
+`npm run test:e2e` drives the same flows with two isolated Chromium contexts over real WebRTC (13 tests) and saves
 screenshots to `test-results/` (copies in `docs/screenshots/`).
 
 ## If peers don't connect

@@ -41,7 +41,8 @@ export class PeerConnectionManager {
 
   constructor(private readonly factory: RawFactory = defaultFactory) {
     if (typeof window !== 'undefined') {
-      window.addEventListener('online', () => this.wanted && this.connect(this.state.get().roomCode));
+      // Rejoin only if the network change left us without peers: DataChannels that survived a blip don't need signaling.
+      window.addEventListener('online', () => this.wanted && !this.current?.peers().length && this.connect(this.state.get().roomCode));
       window.addEventListener('offline', () => this.wanted && this.patch({ status: 'offline', issue: 'Hors ligne : vos contributions restent enregistrées sur cet appareil.' }));
       window.addEventListener('pagehide', () => void this.transport?.leave());
     }

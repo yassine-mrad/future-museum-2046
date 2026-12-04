@@ -32,9 +32,9 @@
 |---|---|---|
 | Type checking | `npm run typecheck` | 0 errors |
 | Lint | `npm run lint` | 0 problems |
-| Unit + component tests | `npm test` | 36 passed / 36 (7 files) |
-| Browser tests incl. real P2P | `npm run test:e2e` | 11 passed / 11 (Chromium; 4 two-browser WebRTC tests) |
-| Production build | `npm run build` | success; main JS 185.71 kB gzip |
+| Unit + component tests | `npm test` | 39 passed / 39 (8 files) |
+| Browser tests incl. real P2P | `npm run test:e2e` | 13 passed / 13 (Chromium; 6 multi-browser WebRTC tests, including a signaling outage and 3 peers) |
+| Production build | `npm run build` | success; main JS 185.78 kB gzip |
 | Lighthouse | see ECO-DESIGN.md | desktop 100/100/100/100; mobile perf median 92, a11y/BP/SEO 100 |
 
 ## Checklist

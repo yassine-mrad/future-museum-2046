@@ -115,14 +115,12 @@ export class RecordStore {
     return [...c, ...v, ...r].map(String);
   }
 
-  /** Every record whose id is not in `known`. */
   async missingFrom(known: Set<string>): Promise<SharedRecord[]> {
     const s = this.snapshot.get();
     return [...s.capsules, ...s.votes, ...s.reactions].filter((r) => !known.has(r.id));
   }
 }
 
-/** CapsuleRepository: messages to humanity and their reactions. */
 export class CapsuleRepository {
   constructor(private readonly store: RecordStore) {}
 

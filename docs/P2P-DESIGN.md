@@ -39,7 +39,11 @@ The Réseau page shows this per visitor. **No TURN server is configured**, so wh
 `tests/e2e/p2p.spec.ts` runs two independent Chromium contexts against the production build:
 - the route reported in the last run was `host` (both contexts on the same machine);
 - **no HTTP request body or WebSocket frame on either browser contained the unique exhibition title** created in the test;
-- concurrent edits converge to identical canonical documents.
+- concurrent edits converge to identical canonical documents;
+- after the signaling relay is cut (every signaling WebSocket closed and new ones refused), two connected browsers keep synchronizing;
+- three browsers in one room (full mesh) converge after concurrent additions.
+
+The browser `online` event only triggers a rejoin when no peer is connected: DataChannels that survived a network blip are kept (unit-tested in `connection.test.ts`).
 
 ## Mesh limits
 Trystero forms a full mesh: N peers → N(N−1)/2 connections, each broadcast sent N−1 times. Plan for a few dozen

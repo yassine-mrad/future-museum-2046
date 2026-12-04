@@ -1,6 +1,6 @@
 import { fr, type Dictionary } from './fr';
 
-/** Locale registry. Add `en: () => import('./en')` style entries here; components only use `t`. */
+/** Locale registry: add other dictionaries typed `Dictionary` (e.g. `en`, `ar` with dir "rtl"). Components only use `t`. */
 const dictionaries: Record<string, Dictionary> = { fr };
 
 export const t: Dictionary = dictionaries[document.documentElement.lang] ?? fr;

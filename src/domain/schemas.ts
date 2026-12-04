@@ -62,7 +62,6 @@ export type Vote = z.infer<typeof VoteSchema>;
 /** Deterministic id: one vote per (discovery, local identity), duplicates collapse on merge. */
 export const voteId = (discoveryId: string, voterKey: string) => `${discoveryId}:${voterKey}`;
 
-export const SharedRecordSchema = z.union([CapsuleSchema, ReactionSchema, VoteSchema]);
 export type SharedRecord = Capsule | Reaction | Vote;
 
 // ── Exhibitions (projected out of the Y.Doc, validated on read) ──

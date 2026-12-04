@@ -8,7 +8,7 @@ export interface Room {
   tagline: string;
   intro: string;
   themes: string[];
-  /** Hue used by the room's generative motif; colours stay inside the museum palette. */
+  /** Line pattern drawn by RoomMotif. */
   motif: 'waves' | 'helix' | 'lattice' | 'orbit' | 'grid' | 'strokes';
 }
 

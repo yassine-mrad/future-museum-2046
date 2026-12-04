@@ -190,3 +190,52 @@ test.describe('Real P2P between two browsers', () => {
     await B.context.close();
   });
 });
+
+test.describe('Resilience', () => {
+  test('signaling outage after connection: existing peers keep syncing directly', async ({ browser, room }) => {
+    // Every signaling WebSocket goes through this proxy so the test can "unplug" the relay mid-session.
+    let signalingUp = true;
+    const sockets: Array<{ close: () => Promise<void> }> = [];
+    const proxied = async () => {
+      const context = await browser.newContext();
+      await context.routeWebSocket(/127\.0\.0\.1:8787/, (ws) => {
+        if (!signalingUp) return void ws.close();
+        ws.connectToServer();
+        sockets.push(ws);
+      });
+      return context;
+    };
+    const A = await openPeer(await proxied(), room, 'A');
+    const B = await openPeer(await proxied(), room, 'B');
+    await waitForPeers(A, 1);
+    const id = await createExhibition(A, 'Avant la coupure');
+    await expect.poll(() => B.page.evaluate(() => window.__fm.exhibitions().length)).toBe(1);
+
+    signalingUp = false;
+    await Promise.all(sockets.map((s) => s.close()));
+    await A.page.waitForTimeout(3_000); // let both apps notice the relay is gone
+
+    await A.page.getByLabel('Titre', { exact: true }).fill('Pendant la coupure');
+    await A.page.getByLabel('Titre', { exact: true }).blur();
+    await expect.poll(() => B.page.evaluate((i) => window.__fm.exhibitions().find((e) => e.id === i)?.title, id)).toBe('Pendant la coupure');
+    expect(await A.page.evaluate(() => window.__fm.peers().length)).toBe(1);
+    expect(await B.page.evaluate(() => window.__fm.status())).toBe('online');
+    await A.context.close();
+    await B.context.close();
+  });
+
+  test('three browsers converge (full mesh)', async ({ browser, room }) => {
+    const peers = await Promise.all(['A', 'B', 'C'].map(async (n) => openPeer(await browser.newContext(), room, n)));
+    for (const p of peers) await waitForPeers(p, 2);
+    const id = await createExhibition(peers[0]!, 'Trois visiteurs');
+    await Promise.all(peers.map((p) => p.page.goto(p.page.url().replace(/#.*/, `#/expositions/${id}`))));
+    await Promise.all(peers.map((p, i) =>
+      p.page.getByLabel('Choisir une découverte', { exact: true }).selectOption(['jwst', 'dart', 'curiosity'][i]!)
+        .then(() => p.page.getByRole('button', { name: 'Ajouter' }).first().click())));
+    await expect.poll(async () => {
+      const docs = await Promise.all(peers.map((p) => p.page.evaluate(() => window.__fm.docCanonical())));
+      return new Set(docs).size === 1 && docs[0]!.includes('curiosity');
+    }, { timeout: 20_000, message: 'three documents converge' }).toBe(true);
+    for (const p of peers) await p.context.close();
+  });
+});
